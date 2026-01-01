@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - Verify User ID</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#123A84", // Royal Blue
+                        secondary: "#D4AF37", // Gold
+                        "background-light": "#FFFFFF", // Pure White
+                        "background-dark": "#111721",
+                        "text-main": "#111317",
+                        "text-muted": "#64748B",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"], // For Numbers/English headings
+                        "body": ["Prompt", "sans-serif"], // For Thai text
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.125rem", // 18px
+                        "xl": "1.5rem", // 24px
+                        "2xl": "2rem",
+                        "full": "9999px",
+                    },
+                    boxShadow: {
+                        "soft": "0 20px 40px -12px rgba(18, 58, 132, 0.15)", // Soft shadow tinted with primary
+                        "inner-soft": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Styles for specific component tweaks */
+        body {
+            font-family: 'Prompt', sans-serif;
+            /* Default to Thai font for body */
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-english {
+            font-family: 'Manrope', sans-serif;
+            /* Use Manrope for headings if English, or numbers */
+        }
+
+        /* Gradient for the sidebar */
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #123A84 0%, #0F2C61 100%);
+        }
+
+        /* Hide scrollbar for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-main h-screen w-full flex overflow-hidden">
+    <!-- Left Panel: Branding & Visuals (Hidden on small screens) -->
+    <div
+        class="hidden lg:flex lg:w-5/12 relative flex-col justify-between p-12 sidebar-gradient text-white overflow-hidden">
+        <!-- Abstract Background Pattern -->
+        <div class="absolute inset-0 z-0 opacity-20"
+            data-alt="Abstract geometric luxury pattern overlaying the dark blue gradient background"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATHAtZ5IEEZeMoGALHc4lwNVTj2soMc-Uu9_65h5wDn9xNElvOU1hy8JrRFq4eN6cuMrJ5KiF1ClbYSy2qR81oZgasBbLtqdmF-3wGOlHEBDib5CmSh6Y8xrhb5ShNZeJStqRXk_147u9ETwfsG9XkJF3uTsI85q8Cx667VzGDvJczOrehYsYsUQbxWDZ_watCNvg95QvANWMrGH2-l4ggIHB-71bX8loOpM2eCzGMAIgzlA5TVOL7czsqvsydhcujZwgbQiYZjNKB'); background-size: cover; background-position: center;">
+        </div>
+        <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="size-10 bg-white rounded-xl flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-3xl">location_on</span>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight font-display">NeedU</h2>
+            </div>
+        </div>
+        <div class="relative z-10 max-w-md">
+            <h1 class="text-4xl font-bold leading-tight mb-6 font-display">
+                Professional <br />
+                <span class="text-secondary">On-Demand</span> Services
+            </h1>
+            <p class="text-white/80 text-lg font-light leading-relaxed">
+                เชื่อมต่อคุณกับผู้รับงานมืออาชีพ สะดวก ปลอดภัย และรวดเร็ว ด้วยมาตรฐานระดับสากล
+            </p>
+        </div>
+        <div class="relative z-10 flex items-center gap-4 text-sm text-white/60">
+            <span>© 2024 NeedU Platform</span>
+            <div class="h-1 w-1 rounded-full bg-white/40"></div>
+            <span>Privacy Policy</span>
+        </div>
+    </div>
+    <!-- Right Panel: Verification Form -->
+    <div class="flex-1 flex flex-col relative bg-white">
+        <!-- Mobile Header (Visible only on small screens) -->
+        <header class="flex lg:hidden items-center justify-between p-6">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-2xl">location_on</span>
+                <span class="text-xl font-bold font-display">NeedU</span>
+            </div>
+            <button class="text-text-muted hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">help</span>
+            </button>
+        </header>
+        <!-- Desktop Header (Help/Support) -->
+        <header class="hidden lg:flex justify-end px-12 py-8 absolute top-0 right-0 w-full z-20">
+            <a class="flex items-center gap-2 text-text-muted hover:text-primary transition-colors text-sm font-medium px-4 py-2 rounded-xl hover:bg-gray-50"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">support_agent</span>
+                <span>ศูนย์ช่วยเหลือ</span>
+            </a>
+        </header>
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col justify-center items-center px-6 sm:px-12 py-8 overflow-y-auto no-scrollbar">
+            <div class="w-full max-w-[480px] flex flex-col gap-8 animate-fade-in-up">
+                <!-- Text Group -->
+                <div class="text-center space-y-4">
+                    <div
+                        class="inline-flex items-center justify-center size-16 rounded-full bg-primary/5 text-primary mb-2">
+                        <span class="material-symbols-outlined text-3xl">lock_person</span>
+                    </div>
+                    <h1 class="text-primary text-[32px] font-bold leading-tight font-body">
+                        ยืนยัน User ID
+                    </h1>
+                    <div class="space-y-1">
+                        <p class="text-text-muted text-base font-normal leading-relaxed font-body">
+                            กรุณากรอกรหัส 6 หลักที่เราส่งไปยังเบอร์โทรศัพท์
+                        </p>
+                        <p class="text-text-main font-medium font-display text-lg">+66 89-123-4567</p>
+                    </div>
+                </div>
+                <!-- Input Card -->
+                <div class="bg-white rounded-xl sm:p-2">
+                    <form class="flex flex-col gap-8" onsubmit="handleVerify(event)">
+                        <!-- 6 Digit Inputs -->
+                        <div class="flex justify-between gap-2 sm:gap-3">
+                            <!-- Input 1 -->
+                            <input autofocus=""
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                            <!-- Input 2 -->
+                            <input
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                            <!-- Input 3 -->
+                            <input
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                            <!-- Dash Separator Visual (Optional, sticking to cleaner look without explicit dash for now, using spacing) -->
+                            <!-- Input 4 -->
+                            <input
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                            <!-- Input 5 -->
+                            <input
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                            <!-- Input 6 -->
+                            <input
+                                class="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold font-display text-primary bg-background-light border border-gray-200 rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all shadow-sm placeholder-transparent"
+                                maxlength="1" placeholder="-" type="text" />
+                        </div>
+                        <!-- Timer & Action -->
+                        <div class="flex flex-col gap-6">
+                            <!-- Timer -->
+                            <div class="flex items-center justify-center gap-2 text-text-muted text-sm font-medium">
+                                <span class="material-symbols-outlined text-[18px]">schedule</span>
+                                <span class="font-body">รหัสจะหมดอายุใน</span>
+                                <span class="text-secondary font-bold font-display">00:59</span>
+                            </div>
+                            <!-- Primary Button -->
+                            <button
+                                class="group relative w-full h-[56px] flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white rounded-xl shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                                type="submit">
+                                <span class="text-lg font-bold tracking-wide font-body">ยืนยัน ID</span>
+                                <span
+                                    class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                            <!-- Resend Link -->
+                            <div class="text-center pt-2">
+                                <span class="text-text-muted text-sm font-body">ไม่ได้รับรหัส?</span>
+                                <button
+                                    class="ml-2 text-primary font-bold text-sm hover:text-secondary hover:underline transition-colors font-body"
+                                    type="button">
+                                    ส่งรหัสอีกครั้ง
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- Footer / Caption -->
+                <div class="text-center">
+                    <p class="text-xs text-text-muted/60 font-display">
+                        Ref: NDU-8829-SECURE
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        // On Load: Set phone number
+        document.addEventListener('DOMContentLoaded', () => {
+            const phone = localStorage.getItem('registerPhone');
+            if (phone) {
+                // Find the p tag with phone number
+                const phoneDisplay = document.querySelector('.text-text-main.font-display.text-lg');
+                if (phoneDisplay) phoneDisplay.textContent = phone;
+            }
+        });
+
+        function handleVerify(event) {
+            event.preventDefault();
+            const inputs = document.querySelectorAll('input[type="text"]');
+            let otp = '';
+            inputs.forEach(input => otp += input.value);
+
+            if (otp.length !== 6) {
+                alert('กรุณากรอกรหัส 6 หลักให้ครบถ้วน');
+                return;
+            }
+
+            const btn = event.submitter;
+            // Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> กำลังยืนยัน...';
+
+            // Simulate API Call
+            // fetch(API_URL, {
+            //     method: 'POST',
+            //     body: JSON.stringify({ action: 'verifyOTP', phone: localStorage.getItem('registerPhone'), otp: otp })
+            // })
+
+            setTimeout(() => {
+                // Redirect
+                window.location.href = 'home-user.html';
+            }, 1000);
+        }
+
+        // Simple script to handle focus jumping for input fields
+        const inputs = document.querySelectorAll('input[type="text"]');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                // Allow only numbers
+                if (!/^\d*$/.test(value)) {
+                    e.target.value = value.replace(/\D/g, '');
+                    return;
+                }
+
+                if (value.length === 1) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value) {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

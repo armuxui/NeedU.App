@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - User Application</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#123A84", "primary-light": "#Eef2ff", "secondary": "#D4AF37", "background-light": "#FFFFFF", "background-dark": "#111721", "text-main": "#111317", "text-sub": "#647087", "surface-light": "#FFFFFF" },
+                    fontFamily: { "display": ["Prompt", "sans-serif"], "body": ["Prompt", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "1.25rem", "xl": "1.5rem", "2xl": "2rem", "pill": "9999px", "card": "1.5rem" },
+                    boxShadow: { "soft": "0 8px 30px rgba(0, 0, 0, 0.04)", "card": "0 4px 20px rgba(18, 58, 132, 0.06)", "glow": "0 0 20px rgba(212, 175, 55, 0.3)" }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+
+        .lux-gradient-text {
+            background: linear-gradient(135deg, #123982 0%, #2a5bb0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .star-icon {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .star-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .star-icon.filled {
+            font-variation-settings: 'FILL' 1;
+            color: #D4AF37;
+        }
+
+        .star-icon.empty {
+            font-variation-settings: 'FILL' 0;
+            color: #CBD5E1;
+        }
+
+        .chip-checkbox:checked+div {
+            background-color: #123982;
+            color: white;
+            border-color: #123982;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-main font-display antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Navbar -->
+    <header
+        class="sticky top-0 z-50 flex items-center justify-between border-b border-white/50 bg-white/80 backdrop-blur-md px-6 py-4 lg:px-10">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+            <div
+                class="flex items-center justify-center rounded-xl bg-primary p-2 text-white shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-2xl">handshake</span>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-primary">NeedU</h1>
+        </div>
+        <div class="flex items-center gap-4 lg:gap-6">
+            <div class="text-right hidden lg:block">
+                <p class="text-sm font-bold text-text-main" id="nav-user-name">Loading...</p>
+                <p class="text-xs text-text-sub">User</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 px-4 py-8 md:px-10 lg:py-12 bg-gradient-to-b from-[#123A84]/5 to-white to-30%">
+        <div class="mx-auto max-w-7xl relative">
+
+            <!-- LOAD INDICATOR -->
+            <div id="loading-overlay"
+                class="fixed inset-0 z-[70] flex items-center justify-center bg-white/80 backdrop-blur-sm">
+                <div class="flex flex-col items-center gap-3">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
+                    <p class="text-primary font-bold">กำลังโหลดข้อมูล...</p>
+                </div>
+            </div>
+
+            <!-- VIEW: TRACKING -->
+            <div id="view-tracking" class="flex flex-col gap-8 hidden-section">
+                <!-- Page Heading -->
+                <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <div class="mb-2 flex items-center gap-2 text-sm font-medium text-text-sub">
+                            <span class="text-primary font-bold">สถานะงาน</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-primary md:text-4xl drop-shadow-sm">ติดตามสถานะงาน</h2>
+                        <p class="mt-2 text-lg text-text-sub">Job ID: <span id="job-id-display">...</span> • <span
+                                id="service-type-display">...</span></p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="simulateJobComplete()"
+                            class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-primary shadow-sm transition hover:bg-gray-50">
+                            <span class="material-symbols-outlined text-[20px]">developer_mode</span>
+                            <span>Simulate Job Complete</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <div class="lg:col-span-7 xl:col-span-8">
+                        <div class="rounded-xl bg-white p-6 shadow-soft md:p-8 border border-gray-50">
+                            <h3 class="mb-8 text-xl font-bold text-text-main flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">timeline</span>
+                                ลำดับขั้นตอนการบริการ
+                            </h3>
+                            <!-- TimelineContainer -->
+                            <div class="relative pl-2 md:pl-4" id="timeline-container">
+                                <!-- Dynamic Content Here -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6">
+                        <div class="overflow-hidden rounded-xl bg-white shadow-soft border border-gray-50">
+                            <div class="p-4 flex justify-between items-center">
+                                <h3 class="font-bold text-text-main">สถานที่รับบริการ</h3>
+                            </div>
+                            <!-- Map (Static Image for MVP, Dynamic later) -->
+                            <div class="relative h-48 w-full overflow-hidden bg-gray-200">
+                                <img id="map-image" class="h-full w-full object-cover opacity-80"
+                                    src="https://via.placeholder.com/400x200?text=Map+Unloaded" />
+                            </div>
+                            <div class="p-4 pt-2">
+                                <p class="text-sm text-text-main leading-relaxed">
+                                    <span class="font-bold block text-base" id="location-name">...</span>
+                                    <span id="location-address">...</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rounded-xl bg-white p-6 shadow-card border border-primary/5 relative overflow-hidden">
+                            <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-text-sub">ผู้ให้บริการ
+                                (Hyper)</h3>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="relative">
+                                    <div id="hyper-photo"
+                                        class="h-20 w-20 rounded-full bg-gray-200 bg-cover bg-center border-2 border-white shadow-md">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-text-main" id="hyper-name">...</h4>
+                                    <div class="flex items-center gap-1 text-sm text-text-sub">
+                                        <span
+                                            class="material-symbols-outlined text-secondary text-lg filled">star</span>
+                                        <span class="font-bold text-text-main" id="hyper-rating">...</span>
+                                    </div>
+                                    <span
+                                        class="mt-1 inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-bold text-primary">Verified
+                                        Hyper</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: POPUP COMPLETION (Overlay) -->
+            <div id="view-popup"
+                class="hidden-section fixed inset-0 z-[60] flex items-center justify-center bg-[#111721]/60 backdrop-blur-md p-4 animate-fade-in">
+                <div
+                    class="relative flex w-full max-w-[480px] flex-col items-center bg-surface-light rounded-lg shadow-soft overflow-hidden transition-all duration-300">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary to-[#2a5bb0]"></div>
+                    <div class="flex w-full flex-col items-center px-8 pb-10 pt-12">
+                        <div class="text-center mb-8 space-y-2">
+                            <h1 class="text-[28px] md:text-[32px] font-bold leading-tight lux-gradient-text">
+                                งานสำเร็จเรียบร้อย!</h1>
+                            <p class="text-text-sub text-base font-normal leading-relaxed px-4">
+                                ระบบได้บันทึกการทำงานเสร็จสิ้นแล้ว</p>
+                        </div>
+                        <div class="flex w-full flex-col gap-3">
+                            <button onclick="goToReview()"
+                                class="group relative flex w-full items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-white px-6 py-4 transition-all shadow-md">
+                                <span class="material-symbols-outlined text-[20px]">star</span><span
+                                    class="text-base font-semibold tracking-wide">ให้คะแนนและรีวิว</span>
+                            </button>
+                            <button onclick="closePopup()"
+                                class="flex w-full items-center justify-center rounded-full bg-transparent hover:bg-gray-50 text-text-sub hover:text-text-main px-6 py-3 transition-colors text-sm font-medium">กลับสู่หน้าหลัก</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: REVIEW -->
+            <div id="view-review" class="hidden-section flex justify-center py-8 animate-fade-in">
+                <div
+                    class="w-full max-w-[640px] bg-white rounded-card shadow-soft overflow-hidden relative border border-white/50">
+                    <div class="h-2 w-full bg-gradient-to-r from-primary via-[#2C5EB5] to-primary"></div>
+                    <div class="p-8 md:p-12 flex flex-col gap-8">
+                        <div class="space-y-2 text-center">
+                            <h1 class="text-primary text-3xl font-bold tracking-tight">ให้คะแนนบริการ</h1>
+                            <p class="text-gray-500 text-sm">การรีวิวของคุณจะช่วยให้เราพัฒนาบริการให้ดียิ่งขึ้น</p>
+                        </div>
+                        <section class="flex flex-col items-center gap-6">
+                            <p class="text-gray-900 font-medium text-lg">คุณพึงพอใจแค่ไหน?</p>
+                            <div class="flex gap-4">
+                                <button class="focus:outline-none group" onclick="setRating(1)"><span
+                                        class="material-symbols-outlined star-icon empty text-[48px] md:text-[56px]"
+                                        id="star-1">grade</span></button>
+                                <button class="focus:outline-none group" onclick="setRating(2)"><span
+                                        class="material-symbols-outlined star-icon empty text-[48px] md:text-[56px]"
+                                        id="star-2">grade</span></button>
+                                <button class="focus:outline-none group" onclick="setRating(3)"><span
+                                        class="material-symbols-outlined star-icon empty text-[48px] md:text-[56px]"
+                                        id="star-3">grade</span></button>
+                                <button class="focus:outline-none group" onclick="setRating(4)"><span
+                                        class="material-symbols-outlined star-icon empty text-[48px] md:text-[56px]"
+                                        id="star-4">grade</span></button>
+                                <button class="focus:outline-none group" onclick="setRating(5)"><span
+                                        class="material-symbols-outlined star-icon empty text-[48px] md:text-[56px]"
+                                        id="star-5">grade</span></button>
+                            </div>
+                        </section>
+                        <section class="flex flex-col gap-4">
+                            <label class="text-gray-700 font-medium text-sm ml-1">แนบรูปภาพความประทับใจ (ถ้ามี)</label>
+                            <input type="file" id="review-image" accept="image/*"
+                                class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20" />
+                            <p class="text-xs text-gray-400 mt-1">* รูปภาพจะถูกอัปโหลดไปเก็บไว้ที่ pic.in.th</p>
+                        </section>
+                        <section class="flex flex-col gap-2">
+                            <label class="text-gray-700 font-medium text-sm ml-1">ความคิดเห็นเพิ่มเติม</label>
+                            <textarea id="review-comment"
+                                class="w-full min-h-[140px] resize-none rounded-2xl border-gray-200 bg-gray-50 p-4 focus:border-primary focus:ring-1 focus:ring-primary transition-all text-base"
+                                placeholder="บอกให้เรารู้ว่างานเป็นอย่างไรบ้าง..."></textarea>
+                        </section>
+                        <div class="pt-2">
+                            <button onclick="submitReview()" id="btn-submit-review"
+                                class="w-full rounded-full bg-primary hover:bg-[#0e2d66] text-white py-4 font-bold text-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group">
+                                <span>ส่งรีวิว</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- CONFIGURATION ---
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec'; // <--- IMPORTANT: Replace this after deployment
+        const JOB_ID = 'ND-8823'; // Demo Job ID
+
+        let currentState = { job: null };
+
+        // --- INIT ---
+        window.onload = async () => {
+            // Check if user set the URL, otherwise warn
+            if (API_URL.includes('PASTE_YOUR')) {
+                alert('Warning: API_URL is not set. Please deploy Code.gs and update the URL in user.html');
+                document.getElementById('loading-overlay').classList.add('hidden-section');
+                return;
+            }
+            await fetchJobDetails();
+        };
+
+        async function fetchJobDetails() {
+            try {
+                const res = await fetch(`${API_URL}?action=getJobDetails&jobId=${JOB_ID}`);
+                const json = await res.json();
+
+                if (json.status === 'success') {
+                    currentState.job = json.data;
+                    renderJob(json.data);
+                } else {
+                    alert('Error: ' + json.message);
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Connection Error');
+            } finally {
+                document.getElementById('loading-overlay').classList.add('hidden-section');
+                document.getElementById('view-tracking').classList.remove('hidden-section');
+            }
+        }
+
+        function renderJob(job) {
+            // Text Fields
+            document.getElementById('job-id-display').innerText = '#' + job.jobId;
+            document.getElementById('service-type-display').innerText = job.service.type;
+            document.getElementById('nav-user-name').innerText = job.customer.name;
+            document.getElementById('location-name').innerText = job.location.name;
+            document.getElementById('location-address').innerText = job.location.address;
+
+            // Map
+            document.getElementById('map-image').src = `https://maps.googleapis.com/maps/api/staticmap?center=${job.location.lat},${job.location.long}&zoom=15&size=600x300&markers=color:red%7C${job.location.lat},${job.location.long}&key=YOUR_MAP_KEY_OR_MOCK`;
+
+            // Hyper
+            document.getElementById('hyper-name').innerText = job.helper.name;
+            document.getElementById('hyper-rating').innerText = job.helper.rating;
+            // Handle mock/real photo
+            if (job.helper.photo) document.getElementById('hyper-photo').style.backgroundImage = `url('${job.helper.photo}')`;
+
+            // Timeline (Simplified Render)
+            const steps = [
+                { title: 'รอการยืนยัน', time: job.timeline.step1, icon: 'check', done: true },
+                { title: 'ชำระเงินแล้ว', time: job.timeline.step2, icon: 'credit_card', done: true },
+                { title: 'กำลังปฏิบัติงาน', time: job.timeline.step3, icon: 'cleaning_services', active: job.status === 'Arrived' },
+                { title: 'งานเสร็จสมบูรณ์', time: job.timeline.step4, icon: 'flag', done: job.status === 'Completed' }
+            ];
+
+            let html = '';
+            steps.forEach((step, index) => {
+                const isLast = index === steps.length - 1;
+                const colorClass = (step.done || step.active) ? 'bg-primary' : 'bg-gray-200';
+                const textClass = (step.done || step.active) ? 'text-primary' : 'text-gray-400';
+
+                html += `
+                 <div class="group relative pb-8 pl-10">
+                    ${!isLast ? `<div class="absolute left-0 top-1 flex h-full w-10 justify-center"><div class="h-full w-0.5 ${step.done ? 'bg-primary/20' : 'bg-gray-200'}"></div></div>` : ''}
+                    <div class="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full ${colorClass} text-white">
+                        <span class="material-symbols-outlined text-sm">${step.icon}</span>
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold ${textClass}">${step.title}</p>
+                        <p class="text-xs text-text-sub">${step.time || '-'}</p>
+                    </div>
+                 </div>`;
+            });
+            document.getElementById('timeline-container').innerHTML = html;
+        }
+
+        // --- ACTIONS ---
+
+        function navigateTo(viewId) {
+            if (viewId === 'home') {
+                document.getElementById('view-tracking').classList.remove('hidden-section');
+                document.getElementById('view-review').classList.add('hidden-section');
+            } else if (viewId === 'review') {
+                document.getElementById('view-tracking').classList.add('hidden-section');
+                document.getElementById('view-review').classList.remove('hidden-section');
+            }
+        }
+
+        function simulateJobComplete() {
+            document.getElementById('view-popup').classList.remove('hidden-section');
+        }
+        function closePopup() {
+            document.getElementById('view-popup').classList.add('hidden-section');
+        }
+        function goToReview() {
+            closePopup();
+            navigateTo('review');
+        }
+
+        let selectedRating = 0;
+        function setRating(r) {
+            selectedRating = r;
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById(`star-${i}`);
+                if (i <= r) { star.classList.remove('empty'); star.classList.add('filled'); }
+                else { star.classList.remove('filled'); star.classList.add('empty'); }
+            }
+        }
+
+        async function submitReview() {
+            const comment = document.getElementById('review-comment').value;
+            const fileInput = document.getElementById('review-image');
+            const btn = document.getElementById('btn-submit-review');
+
+            btn.innerText = 'กำลังส่ง...';
+            btn.disabled = true;
+
+            let imageUrl = '';
+
+            // 1. Upload Image if exists
+            if (fileInput.files.length > 0) {
+                try {
+                    btn.innerText = 'กำลังอัปโหลดรูป...';
+                    const base64 = await toBase64(fileInput.files[0]);
+
+                    // Note: Google Apps Script API must handle POST requests correctly
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: 'uploadImage', base64: base64 })
+                    });
+                    const json = await res.json();
+
+                    if (json.status === 'success') {
+                        imageUrl = json.url;
+                        console.log('Image Uploaded:', imageUrl);
+                    } else {
+                        throw new Error(json.message || 'Upload failed');
+                    }
+                } catch (e) {
+                    console.error('Upload Error', e);
+                    alert('อัปโหลดรูปไม่สำเร็จ: ' + e.message + '\n(แต่จะส่งรีวิวต่อนะครับ)');
+                    // Proceed anyway? Or stop? Let's proceed for UX but warn
+                }
+            }
+
+            // 2. Submit Review Data
+            btn.innerText = 'กำลังบันทึกรีวิว...';
+            const payload = {
+                action: 'submitReview',
+                jobId: JOB_ID,
+                rating: selectedRating,
+                comment: comment,
+                tags: [],
+                imageUrl: imageUrl
+            };
+
+            await fetch(API_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+
+            alert('ขอบคุณสำหรับรีวิว! (บันทึกลง Sheet เรียบร้อย)');
+            window.location.reload();
+        }
+
+        // Helper
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - สมัครสมาชิก</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#123982",
+                        "secondary": "#D4AF37",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"],
+                        "thai": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 20px 40px -10px rgba(18, 57, 130, 0.08)",
+                        "inner-light": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)"
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .gradient-accent {
+            background: linear-gradient(180deg, rgba(18, 57, 130, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B4942A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-[#111317] overflow-x-hidden">
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-[24px]">token</span>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight text-primary">NeedU</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden sm:flex items-center gap-2 text-gray-500 hover:text-primary transition-colors text-sm font-medium px-4 py-2 rounded-full hover:bg-gray-50">
+                    <span class="material-symbols-outlined text-[20px]">language</span>
+                    <span>TH</span>
+                </button>
+                <a class="text-sm font-bold text-gray-600 hover:text-primary transition-colors hidden sm:block"
+                    href="#">ช่วยเหลือ</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="min-h-screen flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 lg:px-8 relative">
+        <!-- Background Decor -->
+        <div class="absolute inset-0 z-0 gradient-accent pointer-events-none"></div>
+        <div
+            class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="w-full max-w-6xl z-10 grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-12 bg-white rounded-2xl lg:rounded-3xl shadow-soft overflow-hidden min-h-[600px]">
+            <!-- Left Side: Image/Branding -->
+            <div class="relative hidden lg:flex flex-col justify-end p-12 bg-primary overflow-hidden group">
+                <!-- Background Image with Overlay -->
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent z-10">
+                    </div>
+                    <img alt="Professional service provider shaking hands with a client in a modern office"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAju8FomRvyYzihgeNbp5ZsaG9pN3eo3jqaR2yQpNhY8galEbPdY0vcyySbQEJb43XFYzekmxuAg5QQjD83pftOw8wYf_Yu96MM_LgtMd_2IBfCDbuSwSSpGlEQAVWc9K_yO1FQZnOwPkNm4PbbD2Ca5D7a5nKA5KKj6C3kHay8CUP9C24VGpIhx177rEnBgvAKq9W-WEPxCHY5Xq0X7h26Dxj6IRqrUBls_FMX2uGPAmCM3t57z_iHm8mq9zbCj7h2W7E23eVM7BpK" />
+                </div>
+                <div class="relative z-20 text-white space-y-6">
+                    <div class="w-16 h-1 bg-secondary rounded-full"></div>
+                    <h2 class="text-4xl font-bold leading-tight tracking-tight">
+                        บริการระดับมืออาชีพ<br />ที่คุณไว้ใจได้
+                    </h2>
+                    <p class="text-blue-100 text-lg font-light leading-relaxed max-w-md">
+                        เชื่อมต่อกับผู้เชี่ยวชาญ (Hyper) คุณภาพสูง พร้อมระบบความปลอดภัยมาตรฐานสากล
+                    </p>
+                    <div class="pt-8 flex gap-4">
+                        <div
+                            class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
+                            <span class="material-symbols-outlined text-secondary">verified_user</span>
+                            <span class="text-sm font-medium">Verified User</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
+                            <span class="material-symbols-outlined text-secondary">shield</span>
+                            <span class="text-sm font-medium">Secure Payment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Side: Form -->
+            <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16 w-full max-w-lg mx-auto lg:max-w-none">
+                <div class="mb-10 text-center lg:text-left">
+                    <span
+                        class="inline-block px-3 py-1 bg-blue-50 text-primary text-xs font-bold uppercase tracking-wider rounded-full mb-4">สำหรับผู้ใช้งานทั่วไป</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111317] mb-3 tracking-tight">สมัครสมาชิก</h2>
+                    <p class="text-gray-500 font-thai text-lg">เริ่มต้นใช้งานง่ายๆ เพียงกรอกเบอร์โทรศัพท์ของคุณ</p>
+                </div>
+                <form class="space-y-8" onsubmit="handleRegister(event)">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 ml-1" for="phone">เบอร์โทรศัพท์</label>
+                        <div class="relative flex items-center group">
+                            <!-- Country Code -->
+                            <div
+                                class="absolute left-0 top-0 bottom-0 pl-5 pr-3 flex items-center gap-2 border-r border-gray-200 z-10 bg-transparent">
+                                <img alt="Thailand Flag" class="rounded-sm shadow-sm" height="18"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsp7lJ4pr5M83Qcj0ePEoFKcFnT7ppvUFHA9HDpIzSzkO9kFv6F6a_Sh30lJwH_YR8NWh43-u-pT7sY8pJ_j2U1Wkdtr0MWQR6T_L7yfhafvI0xyDLFtH9tMRZKJKQBGwnPRwD1S6KmiVvti54z1CgOM6qBJDhVAwiagU2rO2zwMiCHfBS0M5bM2NQIYcHDBxx32zgdzXzdmMXLLKWvLXP_NvhIX4d5K_9QoWA5reNrHQn-ABYHdX3ly2KMLY5Bsk0-6HTGmcBpHq8"
+                                    srcset="https://flagcdn.com/w80/th.png 2x" width="24" />
+                                <span class="text-gray-900 font-bold text-lg font-display">+66</span>
+                                <span class="material-symbols-outlined text-gray-400 text-sm">expand_more</span>
+                            </div>
+                            <!-- Input -->
+                            <input
+                                class="block w-full pl-[110px] pr-5 py-4 bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-4 focus:ring-primary/10 focus:border-primary rounded-xl transition-all duration-200 text-lg font-medium shadow-inner-light"
+                                id="phone" name="phone" placeholder="08X-XXX-XXXX" type="tel" />
+                            <!-- Validation Icon (Hidden by default, shown for demo) -->
+                            <!-- <div class="absolute right-4 text-green-500 pointer-events-none">
+                                <span class="material-symbols-outlined">check_circle</span>
+                            </div> -->
+                        </div>
+                        <p class="text-xs text-gray-400 ml-1 mt-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">info</span>
+                            ระบบจะส่งรหัส OTP เพื่อยืนยันตัวตน
+                        </p>
+                    </div>
+                    <button
+                        class="w-full flex justify-center items-center py-4 px-6 border border-transparent rounded-full shadow-lg shadow-primary/30 text-lg font-bold text-white bg-primary hover:bg-[#0e2d6b] focus:outline-none focus:ring-4 focus:ring-primary/30 disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-300 transform hover:-translate-y-0.5"
+                        type="submit">
+                        รับรหัสยืนยัน OTP
+                        <span class="material-symbols-outlined ml-2 text-[20px]">arrow_forward</span>
+                    </button>
+                    <div class="relative py-2">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center">
+                            <span class="px-4 bg-white text-sm text-gray-500 font-medium">หรือเข้าสู่ระบบด้วย</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button
+                            class="flex items-center justify-center px-4 py-3 border border-gray-200 rounded-xl shadow-sm bg-white text-sm font-bold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all duration-200"
+                            type="button">
+                            <img alt="Line" class="h-5 w-5 mr-2"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD52syfTZXKrxiVLSoZ-k7O4r_8gxCDuWPBT_h29ESgFZR-8cNx-0QG3_u-OZ6t8scpK5INXyZH1cytzz8OQkhAY7HXtBf-rYYbCNiytouxlX0JQ0dQ1N_CWjr64z6vIT5blG18nooQPscVhYLpuEaDQaacC4_DBdnEN25zupLy0yqiDPdSqReNq6R6WlkOv9Rs0T86v8_AHNuqRncFQ20jBpuEOmcpUZFPfXi0tbIDAH-Nf6jNvWp6jGWyXn2nJbOj2PS2OUr1WpZz" />
+                            LINE
+                        </button>
+                        <button
+                            class="flex items-center justify-center px-4 py-3 border border-gray-200 rounded-xl shadow-sm bg-white text-sm font-bold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all duration-200"
+                            type="button">
+                            <img alt="Google" class="h-5 w-5 mr-2"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-ACA1QA7PVbGHq_5sHp5TNat5fYg_jBxiEPi2bP0vTVB1XCVl85lIR6YuR0cHUNuJ7VJJacBUX6abtkKDYlnZhgvLtfdVllJa-A4mimt9sV7Rfy42uOP3OHQkYd_keGhtXpHbIr_lOVGGrxTqTU5YQN4TlU_7RK4Ss2Z3DDIYoC1p445vRXsR-yBNQi3ymut8czyVzJ8PUIe2opbanGAwkidIqlbcS_oLNDNsO54xTxn6bMb6EY4Yis1-xMdeQbmzk8KR6poUjXIr" />
+                            Google
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-auto pt-10 text-center">
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        การคลิก "รับรหัสยืนยัน OTP" แสดงว่าคุณยอมรับ<br />
+                        <a class="font-medium text-primary hover:text-secondary underline decoration-1 underline-offset-2 transition-colors"
+                            href="#">เงื่อนไขการให้บริการ</a> และ <a
+                            class="font-medium text-primary hover:text-secondary underline decoration-1 underline-offset-2 transition-colors"
+                            href="#">นโยบายความเป็นส่วนตัว</a> ของ NeedU
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer Simple -->
+    <footer class="bg-white border-t border-gray-100 py-8">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+            <p>© 2024 NeedU Platform. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="hover:text-primary transition-colors" href="#">ช่วยเหลือ &amp; ติดต่อเรา</a>
+                <a class="hover:text-primary transition-colors" href="#">สมัครเป็นผู้ให้บริการ (Hyper)</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const btn = event.submitter;
+            const originalText = btn.innerHTML;
+
+            // Simple validation
+            if (!phone || phone.length < 9) {
+                alert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง');
+                return;
+            }
+
+            // Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> กำลังส่งรหัส...';
+
+            // Simulate API Call (Replace with real Fetch when URL is ready)
+            // fetch(API_URL, {
+            //     method: 'POST',
+            //     body: JSON.stringify({ action: 'registerUser', phone: phone })
+            // })
+            // .then(response => response.json())
+            // .then(data => { ... })
+
+            // For Demo/Dev without deployed backend URL yet, we mock success
+            setTimeout(() => {
+                // In production: if(data.status === 'success') ...
+
+                // Store phone for next step
+                localStorage.setItem('registerPhone', phone);
+
+                // Redirect
+                window.location.href = 'verify-user.html';
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

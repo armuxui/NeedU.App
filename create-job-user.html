@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Post a Job - NeedU</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#123982",
+                        "primary-dark": "#0e2d6b",
+                        "primary-light": "#eef4ff",
+                        secondary: "#D4AF37",
+                        "secondary-light": "#fdf8e6",
+                        surface: "#ffffff",
+                        background: "#fafbfd",
+                        text: {
+                            main: "#1c1c1e",
+                            sub: "#6b7280",
+                            placeholder: "#9ca3af"
+                        },
+                        border: "#e5e7eb"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Prompt", "sans-serif"],
+                    },
+                    borderRadius: {
+                        'none': '0',
+                        'sm': '0.125rem',
+                        DEFAULT: '0.25rem',
+                        DEFAULT: '4px',
+                        'md': '0.375rem',
+                        'lg': '0.5rem',
+                        'full': '9999px',
+                        'large': '12px',
+                        'xl': '20px',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'hover': '0 10px 25px -5px rgba(18, 57, 130, 0.12)',
+                        'bar': '0 -4px 16px rgba(0,0,0,0.05)'
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* Custom scrollbar for horizontal categories */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-text-main h-screen flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header class="bg-surface px-4 py-3 shadow-sm z-30 flex items-center justify-between shrink-0 h-[60px]">
+        <div class="flex items-center gap-4">
+            <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+                onclick="window.history.back()">
+                <span class="material-symbols-outlined text-text-main">arrow_back</span>
+            </button>
+            <h1 class="text-xl font-bold text-primary font-manrope">Post a Job</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden sm:flex px-3 py-1 bg-primary-light rounded-full text-primary text-xs font-semibold">
+                Step 1 of 2
+            </div>
+        </div>
+    </header>
+    <!-- Main Content (Scrollable) -->
+    <main class="flex-1 overflow-y-auto p-4 pb-24 md:px-8 lg:px-0 scroll-smooth">
+        <div class="max-w-2xl mx-auto flex flex-col gap-6">
+            <!-- Step Indicator (Mobile) -->
+            <div class="sm:hidden flex gap-2 mb-2">
+                <div class="h-1 flex-1 bg-primary rounded-full"></div>
+                <div class="h-1 flex-1 bg-gray-200 rounded-full"></div>
+            </div>
+            <!-- Service Category Selection -->
+            <section class="flex flex-col gap-3">
+                <h2 class="text-lg font-bold text-text-main">เลือกประเภทบริการ</h2>
+                <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 snap-x">
+                    <!-- Category 1: Cleaning -->
+                    <label class="cursor-pointer snap-start shrink-0">
+                        <input class="peer sr-only" name="category" type="radio" value="cleaning" />
+                        <div
+                            class="w-[100px] h-[100px] bg-white border border-border rounded-xl flex flex-col items-center justify-center gap-2 p-2 transition-all peer-checked:border-primary peer-checked:bg-primary-light peer-checked:shadow-sm hover:border-primary/50">
+                            <span
+                                class="material-symbols-outlined text-3xl text-gray-400 peer-checked:text-primary">cleaning_services</span>
+                            <span
+                                class="text-xs font-medium text-text-sub peer-checked:text-primary text-center">ทำความสะอาด</span>
+                        </div>
+                    </label>
+                    <!-- Category 2: AC -->
+                    <label class="cursor-pointer snap-start shrink-0">
+                        <input class="peer sr-only" name="category" type="radio" value="ac" />
+                        <div
+                            class="w-[100px] h-[100px] bg-white border border-border rounded-xl flex flex-col items-center justify-center gap-2 p-2 transition-all peer-checked:border-primary peer-checked:bg-primary-light peer-checked:shadow-sm hover:border-primary/50">
+                            <span
+                                class="material-symbols-outlined text-3xl text-gray-400 peer-checked:text-primary">ac_unit</span>
+                            <span
+                                class="text-xs font-medium text-text-sub peer-checked:text-primary text-center">ล้างแอร์</span>
+                        </div>
+                    </label>
+                    <!-- Category 3: Moving -->
+                    <label class="cursor-pointer snap-start shrink-0">
+                        <input class="peer sr-only" name="category" type="radio" value="moving" />
+                        <div
+                            class="w-[100px] h-[100px] bg-white border border-border rounded-xl flex flex-col items-center justify-center gap-2 p-2 transition-all peer-checked:border-primary peer-checked:bg-primary-light peer-checked:shadow-sm hover:border-primary/50">
+                            <span
+                                class="material-symbols-outlined text-3xl text-gray-400 peer-checked:text-primary">local_shipping</span>
+                            <span
+                                class="text-xs font-medium text-text-sub peer-checked:text-primary text-center">ขนย้าย</span>
+                        </div>
+                    </label>
+                    <!-- Category 4: Plumbing -->
+                    <label class="cursor-pointer snap-start shrink-0">
+                        <input class="peer sr-only" name="category" type="radio" value="plumbing" />
+                        <div
+                            class="w-[100px] h-[100px] bg-white border border-border rounded-xl flex flex-col items-center justify-center gap-2 p-2 transition-all peer-checked:border-primary peer-checked:bg-primary-light peer-checked:shadow-sm hover:border-primary/50">
+                            <span
+                                class="material-symbols-outlined text-3xl text-gray-400 peer-checked:text-primary">plumbing</span>
+                            <span
+                                class="text-xs font-medium text-text-sub peer-checked:text-primary text-center">ประปา</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+            <!-- Job Details Form -->
+            <section class="flex flex-col gap-6 bg-white p-5 rounded-xl border border-border">
+                <!-- Title Input -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-text-main">หัวข้องาน <span
+                            class="text-red-500">*</span></label>
+                    <input id="jobTitle"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400"
+                        placeholder="เช่น หาแม่บ้านทำความสะอาดรายวัน" type="text" />
+                </div>
+                <!-- Description Input -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-text-main">รายละเอียดงานเพิ่มเติม</label>
+                    <textarea id="jobDescription"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400 min-h-[120px] resize-none"
+                        placeholder="ระบุรายละเอียด เช่น ขนาดพื้นที่ อุปกรณ์ที่มีให้ หรือสิ่งที่ต้องระวังเป็นพิเศษ"></textarea>
+                </div>
+                <!-- Photo Upload -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-text-main">รูปภาพประกอบ (ถ้ามี)</label>
+                    <div class="flex gap-3 overflow-x-auto py-1">
+                        <button
+                            class="flex-shrink-0 w-20 h-20 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center text-gray-400 hover:text-primary hover:border-primary hover:bg-primary-light/20 transition-all">
+                            <span class="material-symbols-outlined">add_a_photo</span>
+                            <span class="text-[10px] mt-1">เพิ่มรูป</span>
+                        </button>
+                        <!-- Preview Slot (Empty for logic demo) -->
+                        <!-- <div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 group">
+                            <img src="..." class="w-full h-full object-cover">
+                            <button class="absolute top-1 right-1 bg-black/50 text-white rounded-full p-0.5"><span class="material-symbols-outlined text-xs">close</span></button>
+                        </div> -->
+                    </div>
+                </div>
+            </section>
+            <!-- Location & Price -->
+            <section class="flex flex-col gap-6 bg-white p-5 rounded-xl border border-border">
+                <!-- Location -->
+                <div class="flex flex-col gap-2">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-semibold text-text-main">สถานที่ปฏิบัติงาน <span
+                                class="text-red-500">*</span></label>
+                        <button class="text-xs text-primary font-medium flex items-center gap-1 hover:underline">
+                            <span class="material-symbols-outlined text-sm">my_location</span> ใช้ตำแหน่งปัจจุบัน
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-3.5 text-gray-400">location_on</span>
+                        <input id="jobLocation"
+                            class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                            placeholder="ระบุที่อยู่ หรือสถานที่ใกล้เคียง" type="text"
+                            value="123 สุขุมวิท 21, วัฒนา, กรุงเทพฯ" />
+                        <!-- Mini Map Preview (Static Image for now) -->
+                        <div class="w-full h-[120px] mt-3 rounded-lg overflow-hidden relative">
+                            <img alt="Map Preview" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIX-4tOBr5UuyT4tL6w93-Cl2X_vUcsO2L_t16z25u1c73NruFj8XnDBdaQZ5tPq1JkZf0i7yKk7m5b4h2g1x0c9v8p6n7t3m2l1k0j9h8g7f6d5s4a3q2w1e0r9t8y7u6i5o4p3a2s1d" />
+                            <button
+                                class="absolute bottom-2 right-2 bg-white px-3 py-1.5 rounded-md text-xs font-semibold shadow-sm text-text-main hover:bg-gray-50">ปักหมุดในแผนที่</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Date & Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-text-main">วันที่</label>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-3.5 text-gray-400">calendar_today</span>
+                            <input id="jobDate"
+                                class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                type="date" />
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-text-main">เวลา</label>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-3.5 text-gray-400">schedule</span>
+                            <input id="jobTime"
+                                class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                type="time" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Budget -->
+            <section class="bg-white p-5 rounded-xl border border-border flex flex-col gap-4">
+                <div class="flex justify-between items-center">
+                    <label class="text-sm font-semibold text-text-main">งบประมาณเริ่มต้น</label>
+                    <span class="text-xs text-text-sub bg-gray-100 px-2 py-1 rounded">แนะนำ: ฿400 - ฿600</span>
+                </div>
+                <div class="relative">
+                    <span class="absolute left-4 top-3 text-lg font-bold text-primary">฿</span>
+                    <input id="jobBudget"
+                        class="w-full pl-10 pr-4 py-3 text-2xl font-bold rounded-lg border border-gray-300 focus:border-primary focus:ring-1 focus:ring-primary outline-none placeholder:text-gray-300 font-manrope"
+                        placeholder="0" type="number" />
+                    <span class="absolute right-4 top-4 text-sm text-text-sub">บาท</span>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 w-full bg-white border-t border-border p-4 shadow-bar z-40">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex flex-col">
+                <span class="text-xs text-text-sub">ยอดสุทธิ (โดยประมาณ)</span>
+                <span class="text-xl font-bold text-primary font-manrope">฿500</span>
+            </div>
+            <button
+                class="flex-1 bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-primary/30 transition-all flex items-center justify-center gap-2 group"
+                onclick="handleCreateJob(event)">
+                <span>ประกาศงาน</span>
+                <span
+                    class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </button>
+        </div>
+    </footer>
+    </footer>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        // Auto-set Date/Time to now for convenience
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const dateStr = now.toISOString().split('T')[0];
+            const timeStr = now.toTimeString().split(' ')[0].slice(0, 5);
+            document.getElementById('jobDate').value = dateStr;
+            document.getElementById('jobTime').value = timeStr;
+        });
+
+        function handleCreateJob(event) {
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+
+            const category = document.querySelector('input[name="category"]:checked')?.value;
+            const title = document.getElementById('jobTitle').value;
+            const description = document.getElementById('jobDescription').value;
+            const location = document.getElementById('jobLocation').value;
+            const date = document.getElementById('jobDate').value;
+            const time = document.getElementById('jobTime').value;
+            const budget = document.getElementById('jobBudget').value;
+
+            if (!category || !title || !location || !budget) {
+                alert('กรุณากรอกข้อมูลให้ครบถ้วน โดยเฉพาะประเภทงาน หัวข้อ สถานที่ และงบประมาณ');
+                return;
+            }
+
+            // Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> กำลังประกาศงาน...';
+
+            // Simulate API Call
+            // fetch(API_URL, {
+            //     method: 'POST',
+            //     body: JSON.stringify({ 
+            //          action: 'createJob', 
+            //          category, title, description, location, date, time, budget 
+            //     })
+            // })
+
+            setTimeout(() => {
+                // Determine a mocked job ID
+                const jobId = 'JOB-' + Math.floor(Math.random() * 10000);
+                localStorage.setItem('currentJobId', jobId);
+
+                // Redirect to Map (Tracking)
+                window.location.href = 'map-user.html';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - หน้าแรก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#391282",
+                        "primary-dark": "#2a0d61",
+                        "secondary": "#D4AF37",
+                        "background-light": "#f8f9fc",
+                        "background-white": "#ffffff",
+                        "background-dark": "#171121",
+                        "text-main": "#131117",
+                        "text-sub": "#706487",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "sans-serif"],
+                        "body": ["Prompt", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1.25rem", /* ~20px */
+                        "xl": "1.5rem", /* 24px */
+                        "2xl": "1.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.08)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main font-display antialiased selection:bg-primary/20">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between border-b border-[#f2f0f4] bg-white/90 backdrop-blur-md px-6 py-4 lg:px-10 dark:bg-background-dark/90 dark:border-white/10">
+            <div class="flex items-center gap-8">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 text-primary" onclick="window.location.href='index.html'"
+                    style="cursor:pointer">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+                        <span class="material-symbols-outlined !text-[28px]">location_on</span>
+                    </div>
+                    <h2 class="text-2xl font-bold tracking-tight text-primary dark:text-white">NeedU</h2>
+                </div>
+                <!-- Desktop Search -->
+                <div
+                    class="hidden lg:flex min-w-[320px] items-center rounded-xl bg-background-light px-4 py-2.5 dark:bg-white/5">
+                    <span class="material-symbols-outlined text-text-sub">search</span>
+                    <input
+                        class="w-full border-none bg-transparent px-3 text-sm font-medium text-text-main placeholder:text-text-sub focus:ring-0 dark:text-white"
+                        placeholder="ค้นหาบริการ หรือ ผู้รับงาน..." />
+                </div>
+            </div>
+            <!-- Right Nav -->
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold text-primary dark:text-white" href="#">หน้าแรก</a>
+                    <a class="text-sm font-medium text-text-sub hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors"
+                        href="user.html">งานของฉัน</a>
+                    <a class="text-sm font-medium text-text-sub hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors"
+                        href="#">ข้อความ</a>
+                </nav>
+                <div class="flex items-center gap-3 pl-4 border-l border-gray-100 dark:border-white/10">
+                    <button
+                        class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white text-text-main shadow-sm hover:bg-gray-50 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 transition-all">
+                        <span class="material-symbols-outlined !text-[20px]">notifications</span>
+                        <span
+                            class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#171121]"></span>
+                    </button>
+                    <button
+                        class="hidden sm:flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-all"
+                        onclick="window.location.href='create-job-user.html'">
+                        <span class="material-symbols-outlined !text-[20px]">add_circle</span>
+                        <span>ลงประกาศงาน</span>
+                    </button>
+                    <div class="h-10 w-10 cursor-pointer rounded-full bg-cover bg-center shadow-sm ring-2 ring-white dark:ring-white/10"
+                        data-alt="User profile portrait"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0fTwSkMaAC_ejn_rto_Zbql5nYjbvDE90HjN-pmu2aMqogervl985gMmkO9sY70AFbbx0volIPZj88OmA6BKymxnT4FbwiFAkR9EmcQbxU0tHGYkDoqYIhj_PkSNnjnEUTxXg69NczWb8bt8660FK0gx5LG4ZY_Jrgo5bW4i-AZgG8jeQxRxj3-XtwTx3ZOh9qP02ywhtm4S8ny288gEixc-bO37rsbr9punLGD3DiR4HefH6K5frJgy0FMPsmnHrwTTau7poJb01');">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-1 px-4 py-8 md:px-10 lg:px-20 xl:px-40">
+            <div class="mx-auto flex max-w-[1280px] flex-col gap-10">
+                <!-- Welcome Section + Banner Slider -->
+                <section class="flex flex-col gap-6">
+                    <div>
+                        <h1 class="text-3xl font-bold text-text-main dark:text-white">สวัสดี, คุณณิชา! 👋</h1>
+                        <p class="text-text-sub dark:text-gray-400">วันนี้คุณต้องการความช่วยเหลือเรื่องอะไร?</p>
+                    </div>
+                    <div class="w-full overflow-hidden rounded-xl shadow-soft">
+                        <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar">
+                            <!-- Banner 1 -->
+                            <div
+                                class="relative min-w-[85%] md:min-w-[600px] lg:min-w-[800px] shrink-0 snap-center overflow-hidden rounded-xl bg-gradient-to-r from-primary to-[#5e3da8] text-white">
+                                <div class="absolute inset-0 bg-black/10"></div>
+                                <div class="relative z-10 flex h-full flex-col justify-center px-10 py-12">
+                                    <span
+                                        class="mb-2 inline-block w-fit rounded-lg bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">โปรโมชั่นพิเศษ</span>
+                                    <h2 class="mb-2 text-3xl font-bold">ส่วนลด 50% ค่าบริการครั้งแรก</h2>
+                                    <p class="mb-6 max-w-md text-white/90">เพียงกรอกโค้ด NEEDU50
+                                        เมื่อจ้างแม่บ้านหรือช่างซ่อมบำรุงผ่านแอป</p>
+                                    <button
+                                        class="w-fit rounded-lg bg-white px-6 py-2.5 text-sm font-bold text-primary shadow-lg transition-transform hover:scale-105">ใช้สิทธิ์เลย</button>
+                                </div>
+                                <div class="absolute right-0 top-0 h-full w-1/2 bg-cover bg-center opacity-30 mix-blend-overlay"
+                                    data-alt="Abstract cleaning tools pattern"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBC1yXjVAuEDB0cV_qx56I1hsMC7jPnhrgoETTGCnsHJmJeLFJOhlNhvX0bjXzGSVmiAKeF9a5AcUAtjza5YkKlU-jaQU24G59tPM5PWhzVa7MSTntP15BOLZwleb1dj_9pS9romKIfGvYA7Ptfrmxl_z597QTSZpCxL-5SyLm-EdVZAhIWqCLI37lSLAgUyvlrFDPajmE5Wcn8GagA7ZiQ0tWPTqrD8_ePP9ciDti1Fbvp5T1pPmb8dOOtg6c70q4gFlq7ybfwHb-Z');">
+                                </div>
+                            </div>
+                            <!-- Banner 2 -->
+                            <div
+                                class="relative min-w-[85%] md:min-w-[600px] lg:min-w-[800px] shrink-0 snap-center overflow-hidden rounded-xl bg-gradient-to-r from-secondary to-[#e6c86e] text-text-main">
+                                <div class="relative z-10 flex h-full flex-col justify-center px-10 py-12">
+                                    <span
+                                        class="mb-2 inline-block w-fit rounded-lg bg-black/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm">ใหม่!</span>
+                                    <h2 class="mb-2 text-3xl font-bold">บริการคนขับรถส่วนตัว</h2>
+                                    <p class="mb-6 max-w-md text-text-main/80">เดินทางปลอดภัย สะดวกสบาย ไม่ต้องขับเอง
+                                        ด้วย Hyper มืออาชีพ</p>
+                                    <button
+                                        class="w-fit rounded-lg bg-text-main px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105">ดูรายละเอียด</button>
+                                </div>
+                                <div class="absolute right-0 top-0 h-full w-2/3 bg-cover bg-center opacity-20"
+                                    data-alt="Driver hands on steering wheel"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6yO13WgWbCExzOYyV4TgTENrEWrIs6w57Om0xpyIuYX_A46B9hSOwjT0nHO-6fdYvzOkkTCX_wVljkXSXVORTF7wbAP1d4n-Px84jBjkTGuqv0F6xm0D9Aw0L6EWrdWGQKEuURCYsHcyM9WTITpp2DLqG165bplYXcgn3rDvmL9muIaDNRJx9umk_1JAtNeIn5uuMAZmhW9LoJTVOZDP41aSHW0jd3ZBlcksTc4FAUnyhabA-DGNbJrdUELT-aWyG2TLwqKqUu2Ho');">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Grid Layout: Categories & Active Status -->
+                <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <!-- Left Column: Categories (8 cols) -->
+                    <div class="lg:col-span-8 flex flex-col gap-8">
+                        <!-- Categories -->
+                        <section>
+                            <div class="mb-5 flex items-center justify-between">
+                                <h3 class="text-xl font-bold text-text-main dark:text-white">หมวดหมู่ยอดนิยม</h3>
+                                <a class="text-sm font-semibold text-primary hover:underline dark:text-secondary"
+                                    href="#">ดูทั้งหมด</a>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors dark:bg-blue-900/30 dark:text-blue-300">
+                                        <span class="material-symbols-outlined !text-3xl">cleaning_services</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">ทำความสะอาด</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors dark:bg-orange-900/30 dark:text-orange-300">
+                                        <span class="material-symbols-outlined !text-3xl">home_repair_service</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">ช่างซ่อมบำรุง</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-green-50 text-green-600 group-hover:bg-green-600 group-hover:text-white transition-colors dark:bg-green-900/30 dark:text-green-300">
+                                        <span class="material-symbols-outlined !text-3xl">local_shipping</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">ขนย้ายของ</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors dark:bg-purple-900/30 dark:text-purple-300">
+                                        <span class="material-symbols-outlined !text-3xl">local_taxi</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">เรียกรถ/ขับรถ</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors dark:bg-red-900/30 dark:text-red-300">
+                                        <span class="material-symbols-outlined !text-3xl">hourglass_top</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">รับจ้างต่อคิว</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-pink-50 text-pink-600 group-hover:bg-pink-600 group-hover:text-white transition-colors dark:bg-pink-900/30 dark:text-pink-300">
+                                        <span class="material-symbols-outlined !text-3xl">pets</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">พี่เลี้ยงสัตว์</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors dark:bg-indigo-900/30 dark:text-indigo-300">
+                                        <span class="material-symbols-outlined !text-3xl">child_care</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">พี่เลี้ยงเด็ก</span>
+                                </a>
+                                <!-- Cat Item -->
+                                <a class="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-white/5 dark:hover:bg-white/10"
+                                    href="#">
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors dark:bg-teal-900/30 dark:text-teal-300">
+                                        <span class="material-symbols-outlined !text-3xl">more_horiz</span>
+                                    </div>
+                                    <span class="font-medium text-text-main dark:text-white">อื่นๆ</span>
+                                </a>
+                            </div>
+                        </section>
+                        <!-- Map Section -->
+                        <section class="flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-bold text-text-main dark:text-white">Hypers ใกล้คุณ</h3>
+                                <span class="text-sm text-text-sub dark:text-gray-400">พบ 24 คนในระยะ 5 กม.</span>
+                            </div>
+                            <div class="relative h-[320px] w-full overflow-hidden rounded-xl shadow-soft">
+                                <!-- Map Image Placeholder -->
+                                <div class="absolute inset-0 bg-cover bg-center"
+                                    data-alt="Map showing streets of Bangkok with pin markers" data-location="Bangkok"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-tgEzeJnBobE7Sd9Fb2RFCgb64N4aW67Mf4bNPppCvwSq7-ziLAuJpocY8mycUO0K69VYIm0BeVp3A8iri75dBYnewQw9eWWbwy6d26W4Md1VHvcO7tUjyTe6po5QsLKBwcsZ035T9daE3XyNRkZNkR-5ib4kd3NXATKoZidC8NvaYOmFNpIYm_LpxGXTIr811HYv3imfc6e8IsJ-f9KEZDizmkNJHD4Hpww6ET-I-qFa63RsjQ67T3dE6IG1B8KFYfrLMX0YwXLI'); filter: contrast(0.9) brightness(1.1);">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-transparent dark:from-background-dark/80">
+                                </div>
+                                <!-- Floating Pins (Simulated) -->
+                                <div class="absolute top-1/3 left-1/4 animate-bounce" style="animation-duration: 2s;">
+                                    <div
+                                        class="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-4 ring-white/50">
+                                        <span class="material-symbols-outlined !text-xl">cleaning_services</span>
+                                    </div>
+                                </div>
+                                <div class="absolute top-1/2 right-1/3 animate-bounce"
+                                    style="animation-duration: 2.5s;">
+                                    <div
+                                        class="relative flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-white shadow-lg ring-4 ring-white/50">
+                                        <span class="material-symbols-outlined !text-xl">local_shipping</span>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-1/4 left-1/2 animate-bounce"
+                                    style="animation-duration: 3s;">
+                                    <div
+                                        class="relative flex h-10 w-10 items-center justify-center rounded-full bg-green-500 text-white shadow-lg ring-4 ring-white/50">
+                                        <span class="material-symbols-outlined !text-xl">home_repair_service</span>
+                                    </div>
+                                </div>
+                                <!-- Overlay CTA -->
+                                <div
+                                    class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-lg bg-white/90 p-4 backdrop-blur-md dark:bg-black/70 sm:bottom-6 sm:left-6 sm:right-auto sm:min-w-[300px]">
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-text-sub">
+                                            ตำแหน่งปัจจุบัน</p>
+                                        <p class="font-medium text-text-main dark:text-white">สุขุมวิท 24, กรุงเทพฯ</p>
+                                    </div>
+                                    <button
+                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-text-main hover:bg-gray-200 dark:bg-white/20 dark:text-white">
+                                        <span class="material-symbols-outlined !text-lg">my_location</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- Right Column: Job Status (4 cols) -->
+                    <div class="lg:col-span-4 flex flex-col gap-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-text-main dark:text-white">สถานะงานของฉัน</h3>
+                            <a class="text-sm font-semibold text-primary hover:underline dark:text-secondary"
+                                href="user.html">ประวัติ</a>
+                        </div>
+                        <!-- Active Job Card -->
+                        <div class="relative flex flex-col overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10"
+                            onclick="window.location.href='user.html'" style="cursor:pointer">
+                            <div class="bg-primary px-5 py-3 flex justify-between items-center">
+                                <span
+                                    class="text-xs font-bold text-white/90 uppercase tracking-wider">กำลังดำเนินการ</span>
+                                <span
+                                    class="flex h-2 w-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]"></span>
+                            </div>
+                            <div class="p-5 flex flex-col gap-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="h-12 w-12 shrink-0 rounded-lg bg-gray-100 bg-cover bg-center"
+                                        data-alt="Profile picture of a cleaner"
+                                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyrkVcZoPClB_CeZhK-kCBjjXRQTem8R59eCgMTGFH2BTYGoRtc2TEz6i83TCMnoOjw6fUTvjtEXh-xZg2CS3mePP-EyrYLFgi_trW2eTsQVDXpqu_nd-bd_UgDKKWz1moLTp6qptWCVHkYhWGRVi0G64dmQ7ouXKjz8OPita2s7kb0DVyFnuCzdtEOVwy7ujcUwYGLsBK8oro9q7QE7ov3Eh_3Gf25zSfoBQSxLNvxIKfd9q7u3WHXM1IOW_1-qwpjLJgjfVjP8Vc');">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-text-main dark:text-white">ทำความสะอาดคอนโด</h4>
+                                        <p class="text-sm text-text-sub">Hyper: คุณสมศรี ใจดี</p>
+                                        <p class="mt-1 text-xs font-medium text-primary dark:text-secondary">สถานะ:
+                                            กำลังเดินทาง (ถึงใน 10 นาที)</p>
+                                    </div>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-gray-100 dark:bg-white/10 overflow-hidden">
+                                    <div
+                                        class="h-full w-2/3 rounded-full bg-primary transition-all duration-1000 ease-out">
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-1">
+                                    <button
+                                        class="flex-1 rounded-lg border border-gray-200 bg-white py-2 text-sm font-bold text-text-main hover:bg-gray-50 dark:border-white/10 dark:bg-transparent dark:text-white dark:hover:bg-white/5">โทร</button>
+                                    <button
+                                        class="flex-1 rounded-lg bg-primary py-2 text-sm font-bold text-white hover:bg-primary-dark">แชท</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pending Job Card -->
+                        <div
+                            class="flex flex-col rounded-xl bg-white p-5 shadow-soft ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-300">
+                                        <span class="material-symbols-outlined !text-lg">local_shipping</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-text-main dark:text-white">ส่งพัสดุด่วน</span>
+                                </div>
+                                <span
+                                    class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-text-sub dark:bg-white/10 dark:text-gray-300">รอรับงาน</span>
+                            </div>
+                            <p class="text-xs text-text-sub mb-3">จาก: สุขุมวิท 24 <br /> ถึง: สยามพารากอน</p>
+                            <div class="flex items-center gap-2 text-xs text-text-sub">
+                                <span class="material-symbols-outlined !text-sm">schedule</span>
+                                <span>โพสต์เมื่อ 5 นาทีที่แล้ว</span>
+                            </div>
+                        </div>
+                        <!-- Promotion / Teaser Block -->
+                        <div
+                            class="overflow-hidden rounded-xl bg-gradient-to-br from-[#123A84] to-primary p-6 text-white shadow-soft">
+                            <div
+                                class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+                                <span class="material-symbols-outlined text-white">verified_user</span>
+                            </div>
+                            <h4 class="mb-2 font-bold text-lg">ประกันความเสียหาย</h4>
+                            <p class="mb-4 text-sm text-white/80">ทุกงานจ้างผ่าน NeedU คุ้มครองสูงสุด 10,000 บาท
+                                สบายใจได้ทุกงาน</p>
+                            <a class="text-sm font-semibold text-secondary hover:text-white underline decoration-secondary underline-offset-4"
+                                href="#">อ่านเงื่อนไข</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer (Simplified) -->
+        <footer class="mt-auto border-t border-[#f2f0f4] bg-white py-10 dark:bg-background-dark dark:border-white/5">
+            <div
+                class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-6 px-6 md:flex-row lg:px-10">
+                <p class="text-sm text-text-sub dark:text-gray-500">© 2024 NeedU Platform. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    </div>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - Verification</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#123982",
+                        "secondary": "#D4AF37",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111721",
+                        "text-main": "#111317",
+                        "text-sub": "#647087",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "Manrope", "sans-serif"],
+                        "body": ["Prompt", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "24px",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 20px 40px -12px rgba(18, 57, 130, 0.08)",
+                        "card": "0 4px 24px -4px rgba(0, 0, 0, 0.04)"
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', 'Manrope', sans-serif;
+        }
+
+        .luxury-gradient {
+            background: linear-gradient(180deg, #F0F4FA 0%, #FFFFFF 20%);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-main luxury-gradient min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e8eb] bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 lg:px-12 py-4">
+        <div class="flex items-center gap-4 text-primary">
+            <div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+                <span class="material-symbols-outlined text-xl">bolt</span>
+            </div>
+            <h2 class="text-primary text-xl font-bold leading-tight tracking-[-0.015em]">NeedU</h2>
+        </div>
+        <div class="flex flex-1 justify-end gap-6 items-center">
+            <div
+                class="hidden md:flex items-center gap-2 text-sm text-text-sub font-medium bg-background-light px-3 py-1.5 rounded-full border border-gray-100">
+                <span class="material-symbols-outlined text-secondary text-lg">verified_user</span>
+                <span>ข้อมูลของคุณถูกเข้ารหัสด้วยความปลอดภัยสูงสุด</span>
+            </div>
+            <button
+                class="flex items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-primary/10 hover:bg-primary/20 text-primary text-sm font-bold transition-colors">
+                <span class="truncate">ช่วยเหลือ</span>
+            </button>
+            <div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-white shadow-sm cursor-pointer"
+                data-alt="User profile avatar placeholder"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4QbBf7hAivY6F2IeW3ixdHFr8ccnrFORok7pvdKmExBpoxWE0At7-ifaBPSxjSmcx3SUFp9Edk7qXa57kdwzEU3ME4tfzDG1WIah0zjzL5_kyyEHx-DcRpSQWWH5x0uHIBePsjFhMr6SlgLH3zVChb_nwBttjFMtrrFOKEctv21xFGsrAn-QRgMtNGvFJKi_boR3onUm3tHbb3MlRMY1-z6h_PMfsCW0JCaxHKJcK3ip6Nit9zE5Twh_Bj6EaEpVzQyNl0VRVISMo");'>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-5xl flex flex-col gap-8">
+            <!-- Page Heading -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex flex-col gap-2">
+                    <h1 class="text-primary text-3xl md:text-4xl font-bold leading-tight tracking-tight">
+                        ยืนยันตัวตนเพื่อเป็น Hyper</h1>
+                    <p class="text-text-sub text-base max-w-xl">
+                        กรุณาอัปโหลดเอกสารเพื่อความปลอดภัยและรักษามาตรฐานระดับมืออาชีพ
+                        ข้อมูลของคุณจะถูกเก็บเป็นความลับตามนโยบายความเป็นส่วนตัว</p>
+                </div>
+                <!-- Progress Status Pill -->
+                <div class="bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm flex items-center gap-2">
+                    <div class="size-2 rounded-full bg-secondary animate-pulse"></div>
+                    <span class="text-sm font-semibold text-primary">สถานะ: รอเอกสาร</span>
+                </div>
+            </div>
+            <!-- Main Card Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Form Content -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <!-- Progress Bar Section -->
+                    <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex justify-between items-end">
+                                <p class="text-text-main text-base font-semibold">ขั้นตอนที่ 1 จาก 3: ข้อมูลส่วนตัว</p>
+                                <p class="text-primary text-sm font-bold">35% Completed</p>
+                            </div>
+                            <div class="h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full relative" style="width: 35%;">
+                                    <div
+                                        class="absolute inset-0 bg-white/20 w-full h-full animate-[shimmer_2s_infinite]">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-xs text-text-sub mt-1">
+                                <span class="text-primary font-medium">ข้อมูลทั่วไป</span>
+                                <span>เอกสารยืนยัน</span>
+                                <span>ตรวจสอบ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Personal Information Form -->
+                    <div
+                        class="bg-white p-6 md:p-8 rounded-2xl shadow-soft border border-gray-50 relative overflow-hidden">
+                        <!-- Decorative bg accent -->
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-10 -mt-10 pointer-events-none">
+                        </div>
+                        <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                            <span class="material-symbols-outlined text-secondary text-3xl">badge</span>
+                            <h3 class="text-xl font-bold text-text-main">ข้อมูลบัตรประชาชน</h3>
+                        </div>
+                        <form class="flex flex-col gap-6" onsubmit="handleKYC(event)">
+                            <!-- ID Card Inputs -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-text-main text-sm font-semibold">ชื่อจริง (ภาษาไทย)</span>
+                                    <input id="firstName"
+                                        class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none placeholder:text-gray-400 font-normal"
+                                        placeholder="ระบุชื่อจริง" type="text" />
+                                </label>
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-text-main text-sm font-semibold">นามสกุล (ภาษาไทย)</span>
+                                    <input id="lastName"
+                                        class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none placeholder:text-gray-400 font-normal"
+                                        placeholder="ระบุนามสกุล" type="text" />
+                                </label>
+                            </div>
+                            <label class="flex flex-col gap-2">
+                                <span class="text-text-main text-sm font-semibold">เลขบัตรประจำตัวประชาชน</span>
+                                <div class="relative">
+                                    <input id="idNumber"
+                                        class="w-full h-12 px-4 pl-12 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none placeholder:text-gray-400 font-normal tracking-wide"
+                                        placeholder="x-xxxx-xxxxx-xx-x" type="text" />
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">id_card</span>
+                                </div>
+                            </label>
+                            <div class="h-px bg-gray-100 my-2"></div>
+                            <!-- Upload Section -->
+                            <div class="flex flex-col gap-4">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-text-main font-semibold">รูปถ่ายบัตรประชาชน</h4>
+                                    <span class="text-xs text-text-sub bg-gray-100 px-2 py-1 rounded">รองรับ JPG, PNG
+                                        ไม่เกิน 5MB</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Front ID -->
+                                    <div
+                                        class="group relative flex flex-col items-center justify-center border-2 border-dashed border-gray-300 hover:border-primary rounded-2xl bg-gray-50 hover:bg-blue-50/30 transition-all h-48 cursor-pointer">
+                                        <div
+                                            class="size-12 rounded-full bg-white shadow-sm flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-primary">add_a_photo</span>
+                                        </div>
+                                        <p class="text-text-main font-medium text-sm">ด้านหน้าบัตร</p>
+                                        <p class="text-text-sub text-xs mt-1">คลิกเพื่ออัปโหลด</p>
+                                        <input id="frontId" accept="image/*"
+                                            class="opacity-0 absolute inset-0 cursor-pointer" type="file" />
+                                    </div>
+                                    <!-- Back ID -->
+                                    <div
+                                        class="group relative flex flex-col items-center justify-center border-2 border-dashed border-gray-300 hover:border-primary rounded-2xl bg-gray-50 hover:bg-blue-50/30 transition-all h-48 cursor-pointer">
+                                        <div
+                                            class="size-12 rounded-full bg-white shadow-sm flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-primary">add_a_photo</span>
+                                        </div>
+                                        <p class="text-text-main font-medium text-sm">รูปถ่ายคู่บัตร (Selfie)</p>
+                                        <p class="text-text-sub text-xs mt-1">คลิกเพื่ออัปโหลด</p>
+                                        <input id="selfieId" accept="image/*"
+                                            class="opacity-0 absolute inset-0 cursor-pointer" type="file" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Actions -->
+                            <div
+                                class="flex flex-col-reverse sm:flex-row justify-end gap-4 mt-6 pt-4 border-t border-gray-100">
+                                <button
+                                    class="px-8 h-12 rounded-full border border-gray-200 text-text-sub font-bold hover:bg-gray-50 transition-colors"
+                                    type="button">
+                                    บันทึกแบบร่าง
+                                </button>
+                                <button
+                                    class="px-8 h-12 rounded-full bg-primary text-white font-bold hover:bg-primary/90 shadow-lg shadow-blue-900/20 transition-all transform active:scale-95 flex items-center justify-center gap-2"
+                                    type="submit">
+                                    <span>ดำเนินการต่อ</span>
+                                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- Right Column: Instructions & Tips -->
+                <div class="lg:col-span-4 flex flex-col gap-6">
+                    <!-- Guide Card -->
+                    <div class="bg-primary text-white p-6 md:p-8 rounded-2xl shadow-soft relative overflow-hidden">
+                        <!-- Abstract Decorative Circle -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="absolute bottom-10 -left-10 w-24 h-24 bg-secondary/20 rounded-full blur-xl"></div>
+                        <div class="relative z-10 flex flex-col gap-4">
+                            <div
+                                class="size-12 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
+                                <span class="material-symbols-outlined text-secondary text-2xl">lightbulb</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold mb-1">คำแนะนำการถ่ายรูป</h3>
+                                <p class="text-white/80 text-sm leading-relaxed">เพื่อการอนุมัติที่รวดเร็ว
+                                    กรุณาตรวจสอบความถูกต้องของรูปถ่าย</p>
+                            </div>
+                            <ul class="space-y-3 mt-2">
+                                <li class="flex gap-3 items-start text-sm text-white/90">
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5">check_circle</span>
+                                    <span>เห็นข้อมูลบนบัตรชัดเจน ไม่เบลอ</span>
+                                </li>
+                                <li class="flex gap-3 items-start text-sm text-white/90">
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5">check_circle</span>
+                                    <span>ไม่ใส่แว่นตาดำ หรือหมวกปิดบังใบหน้า</span>
+                                </li>
+                                <li class="flex gap-3 items-start text-sm text-white/90">
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5">check_circle</span>
+                                    <span>บัตรประชาชนไม่หมดอายุ</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Example Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50 flex flex-col gap-4">
+                        <h4 class="text-text-main font-semibold text-sm">ตัวอย่างที่ถูกต้อง</h4>
+                        <div class="aspect-video w-full rounded-xl overflow-hidden bg-gray-100 relative">
+                            <img class="w-full h-full object-cover opacity-80"
+                                data-alt="Example of a clear ID card photo held by a person focused on the ID card details"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTkdoTlwTu1V6_Dynwsw3NQybBrP7w0lDV92ncGQTW7PziKZKOftN-6WXNxzvlrRWieN3uuT-1AYlnTk2Zc7Mprti0VMqNYrnbquNX-GEaCJITcJcyuRyNj5aVppPPjUkUZAE-_hCLDIJZfzN1RH4SeUNUpRCh8GV3EkJeOJM-XBEektLqZst6_kGFxwpJG7iIr_9ZazD2dTjjrpEtR6Ov30zHH-bYmyYjkeohaU3LacQ3bYSnYOeFi1BpbyGarrBC96MW8kElJLhm" />
+                            <div class="absolute top-2 right-2 bg-green-500 text-white p-1 rounded-full shadow-sm">
+                                <span class="material-symbols-outlined text-base block">check</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2 bg-background-light p-3 rounded-lg">
+                            <span class="material-symbols-outlined text-primary text-lg mt-0.5">info</span>
+                            <p class="text-xs text-text-sub leading-relaxed">
+                                ระบบจะใช้เวลาตรวจสอบข้อมูลภายใน 24 ชม. หลังจากส่งเอกสารครบถ้วน
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Security Badge -->
+                    <div class="flex items-center justify-center gap-2 py-2 opacity-60">
+                        <span class="material-symbols-outlined text-gray-400 text-lg">lock</span>
+                        <span class="text-xs text-gray-500 font-medium">Secured by 256-bit SSL Encryption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        async function handleKYC(event) {
+            event.preventDefault();
+            const btn = event.submitter;
+            const originalText = btn.innerHTML;
+
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const idNumber = document.getElementById('idNumber').value;
+            const frontIdFile = document.getElementById('frontId').files[0];
+            const selfieIdFile = document.getElementById('selfieId').files[0];
+
+            if (!firstName || !lastName || !idNumber || !frontIdFile || !selfieIdFile) {
+                alert('กรุณากรอกข้อมูลและอัปโหลดเอกสารให้ครบถ้วน');
+                return;
+            }
+
+            // Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> กำลังอัปโหลด...';
+
+            try {
+                // 1. Upload Images
+                const frontIdUrl = await uploadImage(frontIdFile);
+                const selfieIdUrl = await uploadImage(selfieIdFile);
+
+                if (!frontIdUrl || !selfieIdUrl) throw new Error('Image upload failed');
+
+                // 2. Submit KYC Data
+                // await fetch(API_URL, {
+                //     method: 'POST',
+                //     body: JSON.stringify({
+                //         action: 'submitKYC',
+                //         phone: localStorage.getItem('registerHelperPhone'),
+                //         firstName, lastName, idNumber,
+                //         frontIdUrl, selfieIdUrl
+                //     })
+                // });
+
+                // Mock Success
+                setTimeout(() => {
+                    window.location.href = 'kyc-status-helper.html';
+                }, 2000);
+
+            } catch (error) {
+                alert('เกิดข้อผิดพลาด: ' + error.message);
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function uploadImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    // Mock API Call for Image Upload
+                    // In real app, we send reader.result (base64) to API
+                    // const response = await fetch(API_URL, { ... action: 'uploadImage', base64: reader.result ... });
+                    // resolve(response.url);
+
+                    // For demo, return dummy URL
+                    resolve('https://via.placeholder.com/150');
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Preview Logic (Optional improvement)
+        ['frontId', 'selfieId'].forEach(id => {
+            document.getElementById(id).addEventListener('change', function (e) {
+                if (this.files && this.files[0]) {
+                    // Visual feedback logic here if needed
+                    this.parentElement.style.borderColor = '#123982'; // Primary color
+                    this.parentElement.querySelector('p').textContent = this.files[0].name;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

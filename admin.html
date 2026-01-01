@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#123A84", "secondary": "#D4AF37", "background-light": "#F3F4F6" },
+                    fontFamily: { "display": ["Prompt", "sans-serif"], "body": ["Inter", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-gray-900 font-display min-h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside
+        class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full bg-primary text-white transition-transform duration-300 lg:static lg:translate-x-0">
+        <div class="flex h-16 items-center border-b border-blue-800 px-6">
+            <span class="material-symbols-outlined mr-2">handshake</span>
+            <span class="text-xl font-bold">NeedU Admin</span>
+        </div>
+        <nav class="flex-1 space-y-1 px-3 py-4">
+            <a href="#" onclick="showSection('dashboard')"
+                class="nav-item group flex items-center rounded-lg px-3 py-2 text-sm font-medium bg-blue-800 text-white">
+                <span class="material-symbols-outlined mr-3">dashboard</span> Dashboard
+            </a>
+            <a href="#" onclick="showSection('payment')"
+                class="nav-item group flex items-center rounded-lg px-3 py-2 text-sm font-medium text-blue-100 hover:bg-blue-800 hover:text-white">
+                <span class="material-symbols-outlined mr-3">payments</span> Payments
+            </a>
+            <a href="#" onclick="showSection('settings')"
+                class="nav-item group flex items-center rounded-lg px-3 py-2 text-sm font-medium text-blue-100 hover:bg-blue-800 hover:text-white">
+                <span class="material-symbols-outlined mr-3">settings</span> Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <header class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6">
+            <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+            <div class="h-8 w-8 rounded-full bg-gray-200"></div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6" id="main-content">
+
+            <!-- SECTION: DASHBOARD -->
+            <div id="section-dashboard" class="space-y-6">
+                <!-- Stats Grid -->
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="rounded-xl bg-white p-6 shadow-sm">
+                        <p class="text-sm font-medium text-gray-500">Total Users</p>
+                        <p class="mt-2 text-3xl font-bold text-gray-900">1,234</p>
+                    </div>
+                    <div class="rounded-xl bg-white p-6 shadow-sm">
+                        <p class="text-sm font-medium text-gray-500">New Jobs (Today)</p>
+                        <p class="mt-2 text-3xl font-bold text-primary">56</p>
+                    </div>
+                    <div class="rounded-xl bg-white p-6 shadow-sm">
+                        <p class="text-sm font-medium text-gray-500">Revenue (Month)</p>
+                        <p class="mt-2 text-3xl font-bold text-secondary">฿450k</p>
+                    </div>
+                    <div class="rounded-xl bg-white p-6 shadow-sm">
+                        <p class="text-sm font-medium text-gray-500">Pending Reviews</p>
+                        <p class="mt-2 text-3xl font-bold text-red-500">12</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: PAYMENT -->
+            <div id="section-payment" class="hidden-section space-y-6">
+                <h2 class="text-xl font-bold">Payment Approval</h2>
+                <div class="rounded-xl bg-white p-6 shadow-sm text-center py-20">
+                    <p class="text-gray-400">Loading Transactions API...</p>
+                </div>
+            </div>
+
+            <!-- SECTION: SETTINGS -->
+            <div id="section-settings" class="hidden-section space-y-6">
+                <h2 class="text-xl font-bold">Global Configuration</h2>
+                <div class="rounded-xl bg-white p-6 shadow-sm space-y-4 max-w-lg">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">App Name</label>
+                        <input type="text" id="config-appname"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                            disabled value="Loading...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Primary Color</label>
+                        <input type="color" id="config-color"
+                            class="mt-1 block w-full h-10 rounded-md border border-gray-300 p-1" disabled>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        window.onload = async () => {
+            // Mock Fetching Config
+            if (API_URL.includes('PASTE')) console.warn('API URL Not Set');
+            else {
+                try {
+                    const res = await fetch(`${API_URL}?action=getAppConfig`);
+                    const json = await res.json();
+                    if (json.status === 'success') {
+                        document.getElementById('config-appname').value = json.data.AppName;
+                        document.getElementById('config-color').value = json.data.PrimaryColor;
+                    }
+                } catch (e) { console.error(e); }
+            }
+        }
+
+        function showSection(id) {
+            ['dashboard', 'payment', 'settings'].forEach(s => {
+                document.getElementById('section-' + s).classList.add('hidden-section');
+            });
+            document.getElementById('section-' + id).classList.remove('hidden-section');
+        }
+    </script>
+</body>
+
+</html>

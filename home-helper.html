@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - หน้าแรกสำหรับ Hyper</title>
+    <!-- Google Fonts: Prompt for Thai support -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#123A84", // Royal Blue
+                        "secondary": "#D4AF37", // Gold
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111721",
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "sans-serif"],
+                        "body": ["Prompt", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.125rem",
+                        "xl": "1.5rem", // ~24px
+                        "2xl": "1.75rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgba(0, 0, 0, 0.04)',
+                        'hover': '0 20px 40px rgba(18, 58, 132, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-[#111317]">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navbar -->
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white/95 px-6 py-4 backdrop-blur-md shadow-sm lg:px-10">
+            <div class="flex items-center gap-4 text-primary" onclick="window.location.href='index.html'"
+                style="cursor:pointer">
+                <div class="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                    <span class="material-symbols-outlined text-primary text-2xl filled">share_location</span>
+                </div>
+                <h2 class="text-primary text-2xl font-bold tracking-tight">NeedU</h2>
+            </div>
+            <nav class="hidden flex-1 justify-center gap-10 md:flex">
+                <a class="text-primary text-base font-semibold leading-normal" href="#">หน้าแรก</a>
+                <a class="text-gray-500 hover:text-primary text-base font-medium leading-normal transition-colors"
+                    href="helper.html">ประวัติงาน</a>
+                <a class="text-gray-500 hover:text-primary text-base font-medium leading-normal transition-colors"
+                    href="#">กระเป๋าเงิน</a>
+                <a class="text-gray-500 hover:text-primary text-base font-medium leading-normal transition-colors"
+                    href="#">ช่วยเหลือ</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <!-- Status Toggle -->
+                <button
+                    class="flex h-11 cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-full bg-primary pl-4 pr-2 text-white shadow-lg transition-transform hover:scale-105 active:scale-95">
+                    <span class="text-sm font-bold truncate">รับงานอยู่</span>
+                    <div class="flex size-8 items-center justify-center rounded-full bg-white/20">
+                        <span class="material-symbols-outlined text-white text-[20px]">toggle_on</span>
+                    </div>
+                </button>
+                <!-- Notifications -->
+                <button
+                    class="flex size-11 cursor-pointer items-center justify-center rounded-full bg-white border border-gray-100 text-gray-700 shadow-sm hover:bg-gray-50 transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 size-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+                </button>
+                <!-- Profile -->
+                <button
+                    class="flex size-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-gray-100 shadow-sm">
+                    <img class="h-full w-full object-cover" data-alt="User profile picture of a young asian man"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfotRd3L-N0re1b0PyUyc0yHdhiMrQkJx1J9pqIW0XCP8BZsmurHBAFma95Y0gl4-rlEW9Dk7UhQqCRKQSH_uwVQH3ucxC7BgtFKHSpAe0wu_cH1Ssxz-oifQRZ-1WnlvU3Kkt-1cAZV5XvQXvbH_Z6_3BVexBpWMFfRzcVSvqFetbmTfULsKBC4dpprjY3zoK8UzPa2ziuqItX8E2sTyr-txXA74Knv38tklFCebrAYEYE8i_xZ7Da0AA_YLI_rbX48U30awWt87Y" />
+                </button>
+            </div>
+        </header>
+        <main class="flex flex-1 justify-center py-8 px-4 md:px-8">
+            <div class="flex max-w-[1280px] flex-1 flex-col gap-8">
+                <!-- Header & Greeting -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">ยินดีต้อนรับกลับ,</p>
+                        <h1 class="text-[#111317] text-3xl font-bold leading-tight">คุณสมชาย ใจดี</h1>
+                    </div>
+                    <div
+                        class="flex items-center gap-2 bg-white px-5 py-3 rounded-xl shadow-soft border border-gray-50">
+                        <span class="material-symbols-outlined text-secondary filled">account_balance_wallet</span>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-500 font-medium">ยอดเงินในกระเป๋า</span>
+                            <span class="text-primary font-bold text-lg">฿4,520.00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Banner Section -->
+                <div class="w-full">
+                    <div
+                        class="relative overflow-hidden rounded-xl bg-primary text-white shadow-soft min-h-[240px] flex items-end">
+                        <div class="absolute inset-0 z-0">
+                            <img class="h-full w-full object-cover opacity-30 mix-blend-overlay"
+                                data-alt="Abstract rainy city background for promotion"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ5paYu37lQ05vu6_Q5OL5_ZD7iOvvSIF1KLWFvOMqp7fg46zq_Iai287bU-m9DG0QApJy4rQdPjNURdEwgIsOxwmnGSebeLCdJB9clGFBcguQ8ReYz8Xyr6iaE9b4H4WgDLiRzJb3E_zTfLXjB6d1FinR8PwrA6UKb-KBLqRw5u7DL0jQsbBWp6S6fJi1jWkkrKcNXgCo7z_nMTM9upn_JMaOTmyyL25DIplUpWLShyt5fmadUpxB0isgMuFZR3dxHG1p1Ib1EkYF" />
+                            <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent">
+                            </div>
+                        </div>
+                        <div class="relative z-10 p-8 max-w-2xl">
+                            <div
+                                class="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary/20 px-3 py-1 backdrop-blur-sm border border-secondary/30">
+                                <span class="material-symbols-outlined text-secondary text-sm filled">bolt</span>
+                                <span
+                                    class="text-secondary text-xs font-bold uppercase tracking-wide">โปรโมชั่นพิเศษ</span>
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-2">โบนัสสู้ฝน! รับเพิ่ม 50 บาท
+                            </h2>
+                            <p class="text-white/80 text-lg mb-6">สำหรับทุกงานที่สำเร็จในช่วงเวลา 16:00 - 20:00 น.
+                                วันนี้</p>
+                            <button
+                                class="bg-white text-primary px-6 py-2.5 rounded-full font-bold text-sm hover:bg-gray-50 transition-colors shadow-lg">ดูรายละเอียด</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Content Grid -->
+                <div class="flex flex-col lg:flex-row gap-8 min-h-[600px]">
+                    <!-- Left Column: Job List -->
+                    <div class="flex flex-col flex-1 gap-6 lg:max-w-[600px]">
+                        <!-- Categories / Filters -->
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-bold text-[#111317]">งานใกล้ตัวคุณ</h2>
+                            <button class="text-primary text-sm font-semibold hover:underline">ดูทั้งหมด</button>
+                        </div>
+                        <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
+                            <button
+                                class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-white px-5 py-2.5 shadow-md transition-all">
+                                <span class="material-symbols-outlined text-[20px]">grid_view</span>
+                                <span class="text-sm font-semibold">ทั้งหมด</span>
+                            </button>
+                            <button
+                                class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-white border border-gray-200 text-gray-600 px-5 py-2.5 hover:border-primary hover:text-primary transition-all">
+                                <span class="material-symbols-outlined text-[20px]">cleaning_services</span>
+                                <span class="text-sm font-medium">แม่บ้าน</span>
+                            </button>
+                            <button
+                                class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-white border border-gray-200 text-gray-600 px-5 py-2.5 hover:border-primary hover:text-primary transition-all">
+                                <span class="material-symbols-outlined text-[20px]">home_repair_service</span>
+                                <span class="text-sm font-medium">ช่างซ่อม</span>
+                            </button>
+                            <button
+                                class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-white border border-gray-200 text-gray-600 px-5 py-2.5 hover:border-primary hover:text-primary transition-all">
+                                <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+                                <span class="text-sm font-medium">ส่งของ</span>
+                            </button>
+                            <button
+                                class="flex shrink-0 items-center justify-center gap-2 rounded-full bg-white border border-gray-200 text-gray-600 px-5 py-2.5 hover:border-primary hover:text-primary transition-all">
+                                <span class="material-symbols-outlined text-[20px]">person_apron</span>
+                                <span class="text-sm font-medium">ผู้ช่วย</span>
+                            </button>
+                        </div>
+                        <!-- Job Cards Stack -->
+                        <div class="flex flex-col gap-4">
+                            <!-- Job Card 1 (Premium/High Value) -->
+                            <div class="group relative flex flex-col gap-4 rounded-xl bg-white p-5 shadow-soft border border-transparent hover:border-secondary/30 transition-all hover:shadow-hover cursor-pointer"
+                                onclick="window.location.href='helper.html'">
+                                <div class="absolute top-5 right-5 flex flex-col items-end">
+                                    <h3 class="text-2xl font-bold text-secondary">฿550</h3>
+                                    <span class="text-xs text-gray-400 font-medium">ราคาประเมิน</span>
+                                </div>
+                                <div class="flex items-start gap-4 pr-20">
+                                    <div
+                                        class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-primary">
+                                        <span class="material-symbols-outlined text-3xl filled">cleaning_services</span>
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="rounded-md bg-secondary/10 px-2 py-0.5 text-[10px] font-bold uppercase text-secondary tracking-wider">งานด่วน</span>
+                                            <span class="text-xs text-gray-500">• 2 นาทีที่แล้ว</span>
+                                        </div>
+                                        <h3
+                                            class="text-lg font-bold text-[#111317] group-hover:text-primary transition-colors">
+                                            ทำความสะอาดคอนโด 2 ห้องนอน</h3>
+                                        <p class="text-sm text-gray-500 line-clamp-1">ต้องการแม่บ้านทำความสะอาดทั่วไป
+                                            ปัดกวาดเช็ดถู มีอุปกรณ์ให้...</p>
+                                    </div>
+                                </div>
+                                <div class="h-px w-full bg-gray-100"></div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-4 text-sm text-gray-600">
+                                        <div class="flex items-center gap-1.5">
+                                            <span
+                                                class="material-symbols-outlined text-[18px] text-primary">near_me</span>
+                                            <span class="font-medium">1.2 กม.</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span
+                                                class="material-symbols-outlined text-[18px] text-gray-400">schedule</span>
+                                            <span>2 ชม.</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="rounded-full bg-primary px-6 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-800 shadow-md">รับงาน</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+    </script>
+</body>
+
+</html>

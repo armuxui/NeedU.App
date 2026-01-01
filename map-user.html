@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Job Board Map - NeedU</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Scripts -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#123982",
+                        "primary-hover": "#0e2d6b",
+                        secondary: "#D4AF37",
+                        surface: "#FFFFFF",
+                        background: "#F5F6F8",
+                    },
+                    fontFamily: {
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Prompt", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'floating': '0 8px 32px -4px rgba(0, 0, 0, 0.12)',
+                        'card': '0 4px 12px -2px rgba(18, 57, 130, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Map placeholder styling */
+        .map-container {
+            background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIX-4tOBr5UuyT4tL6w93-Cl2X_vUcsO2L_t16z25u1c73NruFj8XnDBdaQZ5tPq1JkZf0i7yKk7m5b4h2g1x0c9v8p6n7t3m2l1k0j9h8g7f6d5s4a3q2w1e0r9t8y7u6i5o4p3a2s1d");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Custom scroll if needed */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background h-screen w-full overflow-hidden flex flex-col relative font-body">
+    <!-- Map Layer (Fullscreen) -->
+    <div class="absolute inset-0 z-0 map-container">
+        <!-- Logic for markers would go here (Google Maps API) -->
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 animate-bounce">
+            <span class="material-symbols-outlined text-[48px] text-primary drop-shadow-xl filter">location_on</span>
+        </div>
+        <!-- Pulse effect for current user location -->
+        <div
+            class="absolute top-[60%] left-[45%] w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg z-10">
+            <div class="absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-75"></div>
+        </div>
+    </div>
+    <!-- Top Bar (Floating) -->
+    <header class="absolute top-0 left-0 w-full z-20 p-4 pointer-events-none">
+        <div class="w-full max-w-lg mx-auto flex items-center gap-3 pointer-events-auto">
+            <button
+                class="bg-surface/90 backdrop-blur-md shadow-card size-10 rounded-full flex items-center justify-center text-primary hover:bg-white transition-colors"
+                onclick="window.history.back()">
+                <span class="material-symbols-outlined text-xl">arrow_back</span>
+            </button>
+            <!-- Search/Filter Bar -->
+            <div
+                class="flex-1 bg-surface/95 backdrop-blur-xl shadow-floating rounded-full h-12 flex items-center px-4 border border-white/50">
+                <span class="material-symbols-outlined text-gray-400">search</span>
+                <input class="flex-1 bg-transparent border-none focus:ring-0 text-sm placeholder-gray-500 ml-2"
+                    placeholder="ค้นหาช่าง, ทำความสะอาด, ขนของ..." type="text" />
+                <div class="w-px h-6 bg-gray-200 mx-2"></div>
+                <button
+                    class="text-primary hover:bg-primary/5 p-1 rounded-full text-xs font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-lg">tune</span>
+                </button>
+            </div>
+            <!-- Notification -->
+            <button
+                class="bg-surface/90 backdrop-blur-md shadow-card size-10 rounded-full flex items-center justify-center text-primary relative hover:bg-white transition-colors">
+                <span class="material-symbols-outlined text-xl">notifications</span>
+                <span class="absolute top-2 right-2.5 size-2 bg-red-500 rounded-full border border-white"></span>
+            </button>
+        </div>
+    </header>
+    <!-- Bottom Sheet / Cards (Floating) -->
+    <div class="absolute bottom-0 left-0 w-full z-20 pointer-events-none">
+        <!-- Action Buttons (Right Side) -->
+        <div class="absolute bottom-[280px] right-4 flex flex-col gap-3 pointer-events-auto">
+            <button
+                class="size-12 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-600 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">my_location</span>
+            </button>
+            <button
+                class="size-12 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-600 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">layers</span>
+            </button>
+        </div>
+        <!-- Job Card Carousel (Snap Scroll) -->
+        <div
+            class="w-full pb-8 px-4 overflow-x-auto hide-scrollbar flex gap-4 pointer-events-auto snap-x snap-mandatory">
+            <!-- Card 1 (Active) -->
+            <div class="bg-surface rounded-[20px] p-5 shadow-floating min-w-[300px] sm:w-[340px] snap-center border border-white/50 relative overflow-hidden group hover:border-primary/30 transition-all cursor-pointer"
+                onclick="window.location.href='user.html'">
+                <!-- Status Badge -->
+                <div
+                    class="absolute top-4 right-4 bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
+                    <span class="size-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                    กำลังค้นหา
+                </div>
+                <div class="flex items-start gap-3 mb-3">
+                    <div class="size-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined">cleaning_services</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 leading-tight">ทำความสะอาดคอนโด</h3>
+                        <p class="text-xs text-gray-500 mt-1">สุขุมวิท 24 • คอนโด 32 ตร.ม.</p>
+                    </div>
+                </div>
+                <!-- Helper Preview (Simulated searching) -->
+                <div
+                    class="flex items-center gap-3 mb-4 bg-gray-50 p-3 rounded-xl border border-dashed border-gray-200">
+                    <div class="flex -space-x-2">
+                        <div class="size-6 rounded-full bg-gray-200 border border-white animate-pulse"></div>
+                        <div class="size-6 rounded-full bg-gray-200 border border-white animate-pulse delay-75"></div>
+                        <div class="size-6 rounded-full bg-gray-200 border border-white animate-pulse delay-150"></div>
+                    </div>
+                    <span class="text-xs text-gray-400 font-medium">กำลังติดต่อ Hyper ใกล้คุณ...</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block">งบประมาณ</span>
+                        <span class="text-lg font-bold text-primary font-display">฿550</span>
+                    </div>
+                    <button
+                        class="bg-primary hover:bg-primary-hover text-white text-sm font-bold px-4 py-2 rounded-lg shadow-lg shadow-primary/20 transition-all">
+                        ดูรายละเอียด
+                    </button>
+                </div>
+                <!-- Progress Bar Bottom -->
+                <div class="absolute bottom-0 left-0 h-1 bg-green-500 w-[60%] animate-[shimmer_2s_infinite]"></div>
+            </div>
+            <!-- Card 2 (Pending) -->
+            <div
+                class="bg-surface rounded-[20px] p-5 shadow-floating min-w-[300px] sm:w-[340px] snap-center border border-white/50 relative overflow-hidden group hover:border-primary/30 transition-all cursor-pointer opacity-80 scale-95 hover:scale-100 hover:opacity-100">
+                <div class="flex items-start gap-3 mb-3">
+                    <div class="size-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined">ac_unit</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 leading-tight">ล้างแอร์ติดผนัง 2 เครื่อง</h3>
+                        <p class="text-xs text-gray-500 mt-1">ทองหล่อ • นัดหมายล่วงหน้า</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-8">
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block">งบประมาณ</span>
+                        <span class="text-lg font-bold text-primary font-display">฿1,200</span>
+                    </div>
+                    <span
+                        class="text-xs text-secondary font-semibold bg-secondary/10 px-2 py-1 rounded">รอการยืนยัน</span>
+                </div>
+            </div>
+            <!-- Create New Job Card -->
+            <div class="bg-surface/80 backdrop-blur-sm rounded-[20px] p-5 shadow-card min-w-[120px] snap-center border-2 border-dashed border-primary/20 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-white hover:border-primary transition-all group"
+                onclick="window.location.href='create-job-user.html'">
+                <div
+                    class="size-10 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined">add</span>
+                </div>
+                <span class="text-xs font-bold text-primary">โพสต์งานใหม่</span>
+            </div>
+        </div>
+    </div>
+    <!-- Quick Navigation (New Floating Dock Style) -->
+    <nav
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#111721] text-white px-2 py-2 rounded-full shadow-2xl z-50 flex items-center gap-1 border border-white/10 max-w-[90%]">
+        <a class="p-3 rounded-full hover:bg-white/10 transition-colors flex flex-col items-center gap-0.5 group"
+            href="home-user.html">
+            <span
+                class="material-symbols-outlined text-gray-400 group-hover:text-secondary group-hover:-translate-y-1 transition-all text-2xl">home</span>
+            <!-- <span class="text-[9px] font-medium text-gray-400 group-hover:text-white">หน้าแรก</span> -->
+        </a>
+        <a class="p-3 rounded-full bg-primary text-white shadow-lg shadow-primary/40 transform -translate-y-4 hover:-translate-y-5 transition-all flex flex-col items-center gap-0.5 border-4 border-[#F5F6F8]"
+            href="create-job-user.html">
+            <span class="material-symbols-outlined text-2xl">add</span>
+        </a>
+        <a class="p-3 rounded-full hover:bg-white/10 transition-colors flex flex-col items-center gap-0.5 group"
+            href="#">
+            <span
+                class="material-symbols-outlined text-gray-400 group-hover:text-secondary group-hover:-translate-y-1 transition-all text-2xl filled">map</span>
+            <!-- <span class="text-[9px] font-medium text-gray-400 group-hover:text-white">แผนที่</span> -->
+        </a>
+    </nav>
+    </nav>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const jobId = localStorage.getItem('currentJobId');
+            if (jobId) {
+                console.log('Viewing Job:', jobId);
+                // In a real implementation:
+                // fetch(`${API_URL}?action=getJobDetails&jobId=${jobId}`)
+                //    .then(res => res.json())
+                //    .then(data => { updateUI(data) });
+            }
+        });
+    </script>
+</body>
+
+</html>

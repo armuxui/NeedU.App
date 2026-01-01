@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>สถานะรออนุมัติ KYC - NeedU</title>
+    <!-- Google Fonts: Manrope for English/Numbers, Prompt for Thai -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#123982", // Royal Blue
+                        "secondary": "#D4AF37", // Gold
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#111721",
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"],
+                        "body": ["Prompt", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", // ~24px
+                        "xl": "2rem",
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', 'Manrope', sans-serif;
+        }
+
+        .bg-soft-gradient {
+            background: linear-gradient(180deg, rgba(18, 57, 130, 0.05) 0%, rgba(255, 255, 255, 1) 40%);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark bg-soft-gradient min-h-screen flex flex-col font-body">
+    <!-- Navigation Bar -->
+    <header class="w-full px-6 py-4 md:px-12 lg:px-20 border-b border-gray-100/50 backdrop-blur-sm fixed top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div
+                    class="bg-primary text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-[24px]">verified_user</span>
+                </div>
+                <h1 class="text-primary text-2xl font-bold tracking-tight font-display">NeedU</h1>
+            </div>
+            <!-- Profile / Actions -->
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex flex-col items-end text-right">
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">สมชาย ใจดี</span>
+                    <span class="text-xs text-gray-500">ผู้สมัคร Hyper</span>
+                </div>
+                <div class="relative size-10 rounded-full overflow-hidden border-2 border-white shadow-md">
+                    <div class="w-full h-full bg-center bg-cover bg-no-repeat"
+                        data-alt="User profile avatar placeholder showing a smiling person"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzVrAfndcxsJeuO036HAD1bkU84C6XpeCEql6wFBgTHNS8ab69td-FMCHexjreMjzZEK2WmGIDUlkQQd_a7O1UZT0I6J7Je9pEpvwce6X97puaZWNf_y6COYV1or5T-yZKxyDIPhSb62bVjcJzxuSGlstEO2p-0ZW7PmuvIqGMeqUORwh83tK4hSvRykNNUrfNycczut3UpfgCd6tFglppKkt7kQIP0XmciP25g_99JQGmUI-_1fTD7GePVKMKOr1Vd23LSI1y53wm");'>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center p-4 pt-24 md:p-8">
+        <div class="w-full max-w-2xl">
+            <!-- Central Status Card -->
+            <div
+                class="bg-white dark:bg-gray-800 rounded-lg shadow-soft p-8 md:p-12 lg:p-16 flex flex-col items-center text-center relative overflow-hidden border border-gray-50">
+                <!-- Decorative Background Elements (Subtle) -->
+                <div
+                    class="absolute -top-24 -right-24 size-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div
+                    class="absolute -bottom-24 -left-24 size-64 bg-primary/5 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <!-- Status Icon -->
+                <div class="relative mb-8">
+                    <div class="size-24 bg-primary/5 rounded-full flex items-center justify-center relative z-10">
+                        <span class="material-symbols-outlined text-primary text-[48px]">hourglass_top</span>
+                    </div>
+                    <!-- Status Badge Badge floating -->
+                    <div class="absolute -bottom-2 -right-4 bg-white dark:bg-gray-700 p-1 rounded-full shadow-sm z-20">
+                        <span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+                    </div>
+                </div>
+                <!-- Status Chip -->
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 mb-6">
+                    <div class="size-2 rounded-full bg-secondary animate-pulse"></div>
+                    <span class="text-secondary font-semibold text-sm tracking-wide">สถานะ: รอการอนุมัติ</span>
+                </div>
+                <!-- Headline -->
+                <h2
+                    class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 font-display leading-tight">
+                    ได้รับเอกสารของท่านแล้ว
+                </h2>
+                <!-- Divider -->
+                <div class="w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full mb-6 opacity-80"></div>
+                <!-- Body Text -->
+                <p class="text-gray-500 dark:text-gray-300 text-lg leading-relaxed max-w-lg mb-10 font-light">
+                    ระบบกำลังดำเนินการตรวจสอบข้อมูล KYC ของท่าน เพื่อความปลอดภัยและมาตรฐานระดับมืออาชีพ <br
+                        class="hidden md:block" />
+                    กรุณารอการอนุมัติจากผู้ดูแลระบบภายใน <span class="text-primary font-semibold">1-2 วันทำการ</span>
+                </p>
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full justify-center items-center">
+                    <button
+                        class="group relative w-full sm:w-auto min-w-[200px] flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium py-3.5 px-8 rounded-full transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5"
+                        onclick="window.location.href='home-helper.html'">
+                        <span class="material-symbols-outlined text-[20px]">home</span>
+                        <span>กลับสู่หน้าหลัก</span>
+                    </button>
+                    <button
+                        class="group w-full sm:w-auto min-w-[200px] flex items-center justify-center gap-2 bg-white dark:bg-transparent border border-gray-200 hover:border-primary/30 text-gray-600 hover:text-primary dark:text-gray-300 font-medium py-3.5 px-8 rounded-full transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-primary transition-colors">support_agent</span>
+                        <span>ติดต่อฝ่ายบริการ</span>
+                    </button>
+                </div>
+                <!-- Footer Note -->
+                <p class="mt-10 text-xs text-gray-400">
+                    NeedU ID: <span class="font-mono text-gray-500">ND-88239012</span> • ส่งเมื่อ 24 ต.ค. 2566
+                </p>
+            </div>
+            <!-- Additional Links / Footer -->
+            <div class="mt-8 flex justify-center gap-8 text-sm text-gray-400 font-light">
+                <a class="hover:text-primary transition-colors" href="#">นโยบายความเป็นส่วนตัว</a>
+                <a class="hover:text-primary transition-colors" href="#">เงื่อนไขการให้บริการ</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

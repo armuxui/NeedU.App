@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Job Board Map - NeedU</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Scripts -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#123982", // Brand Blue
+                        secondary: "#D4AF37", // Gold
+                        surface: "#FFFFFF",
+                        background: "#F5F6F8",
+                    },
+                    fontFamily: {
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Prompt", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'floating': '0 8px 32px -4px rgba(0, 0, 0, 0.12)',
+                        'card': '0 4px 12px -2px rgba(18, 57, 130, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Map placeholder styling */
+        .map-container {
+            background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIX-4tOBr5UuyT4tL6w93-Cl2X_vUcsO2L_t16z25u1c73NruFj8XnDBdaQZ5tPq1JkZf0i7yKk7m5b4h2g1x0c9v8p6n7t3m2l1k0j9h8g7f6d5s4a3q2w1e0r9t8y7u6i5o4p3a2s1d");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background h-screen w-full overflow-hidden flex flex-col relative font-body">
+    <!-- Map Layer (Fullscreen) -->
+    <div class="absolute inset-0 z-0 map-container">
+        <!-- Logic for markers would go here (Google Maps API) -->
+        <!-- Mock Marker: Job Available -->
+        <div class="absolute top-[35%] left-[45%] group cursor-pointer transition-transform hover:scale-110 z-10"
+            onclick="alert('Open Job Details')">
+            <div class="relative">
+                <div
+                    class="bg-primary text-white px-3 py-1.5 rounded-xl shadow-lg font-bold text-sm whitespace-nowrap flex items-center gap-1">
+                    <span>฿550</span>
+                    <span class="material-symbols-outlined text-[16px]">cleaning_services</span>
+                </div>
+                <!-- Triangle Pointer -->
+                <div
+                    class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-primary absolute -bottom-2 left-1/2 -translate-x-1/2">
+                </div>
+            </div>
+        </div>
+        <!-- Mock Marker: Another Job -->
+        <div class="absolute top-[50%] left-[60%] group cursor-pointer transition-transform hover:scale-110 z-10">
+            <div class="relative opacity-90 hover:opacity-100">
+                <div
+                    class="bg-white text-gray-800 border border-gray-200 px-3 py-1.5 rounded-xl shadow-lg font-bold text-sm whitespace-nowrap flex items-center gap-1">
+                    <span>฿1,200</span>
+                    <span class="material-symbols-outlined text-[16px]">ac_unit</span>
+                </div>
+                <div
+                    class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white absolute -bottom-2 left-1/2 -translate-x-1/2">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Top Bar (Floating) -->
+    <header class="absolute top-0 left-0 w-full z-20 p-4 pointer-events-none">
+        <div class="w-full max-w-lg mx-auto flex items-center gap-3 pointer-events-auto">
+            <button
+                class="bg-surface/90 backdrop-blur-md shadow-card size-10 rounded-full flex items-center justify-center text-primary hover:bg-white transition-colors"
+                onclick="window.history.back()">
+                <span class="material-symbols-outlined text-xl">arrow_back</span>
+            </button>
+            <!-- Status Toggle -->
+            <div
+                class="flex-1 bg-surface/95 backdrop-blur-xl shadow-floating rounded-full h-12 flex items-center justify-between px-2 pr-4 border border-white/50">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                        <span class="size-2 bg-green-500 rounded-full animate-pulse"></span>
+                        Online
+                    </div>
+                    <span class="text-xs text-gray-400">พร้อมรับงาน</span>
+                </div>
+                <!-- Toggle Switch -->
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input checked="" class="sr-only peer" type="checkbox" value="" />
+                    <div
+                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                    </div>
+                </label>
+            </div>
+            <!-- Filter -->
+            <button
+                class="bg-surface/90 backdrop-blur-md shadow-card size-10 rounded-full flex items-center justify-center text-primary hover:bg-white transition-colors">
+                <span class="material-symbols-outlined text-xl">tune</span>
+            </button>
+        </div>
+    </header>
+    <!-- Bottom Sheet / Cards (Floating) -->
+    <div class="absolute bottom-0 left-0 w-full z-20 pointer-events-none">
+        <!-- Action Buttons (Right Side) -->
+        <div class="absolute bottom-[280px] right-4 flex flex-col gap-3 pointer-events-auto">
+            <button
+                class="size-12 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-600 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">my_location</span>
+            </button>
+        </div>
+        <!-- New Request Card (Snap Scroll) -->
+        <div
+            class="w-full pb-8 px-4 overflow-x-auto hide-scrollbar flex gap-4 pointer-events-auto snap-x snap-mandatory">
+            <!-- Incoming Job Card -->
+            <div class="bg-surface rounded-[20px] p-5 shadow-floating min-w-[320px] sm:w-[360px] snap-center border-l-4 border-l-primary relative overflow-hidden group hover:-translate-y-1 transition-all cursor-pointer"
+                onclick="window.location.href='helper.html'">
+                <!-- Timer Badge -->
+                <div
+                    class="absolute top-4 right-4 bg-red-50 text-red-600 text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 border border-red-100">
+                    <span class="material-symbols-outlined text-[14px]">timer</span>
+                    00:45
+                </div>
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="size-12 rounded-2xl bg-blue-50 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-2xl">cleaning_services</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight">ทำความสะอาดคอนโด</h3>
+                        <div class="flex items-center gap-1 text-xs text-gray-500 mt-1">
+                            <span class="material-symbols-outlined text-[14px] text-primary">near_me</span>
+                            <span>2.5 กม. • สุขุมวิท 24</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Job Stats -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-gray-50 p-2 rounded-lg text-center">
+                        <p class="text-[10px] text-gray-400 uppercase">รายได้โดยประมาณ</p>
+                        <p class="text-lg font-bold text-primary font-display">฿450</p>
+                    </div>
+                    <div class="bg-gray-50 p-2 rounded-lg text-center">
+                        <p class="text-[10px] text-gray-400 uppercase">ระยะเวลา</p>
+                        <p class="text-lg font-bold text-gray-700 font-display">2 ชม.</p>
+                    </div>
+                </div>
+                <!-- Accept Button -->
+                <button
+                    class="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                    รับงานทันที
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+            </div>
+            <!-- nearby Job Card (Passive) -->
+            <div
+                class="bg-surface rounded-[20px] p-5 shadow-floating min-w-[320px] sm:w-[360px] snap-center border border-white relative overflow-hidden group opacity-90 scale-95">
+                <div class="flex items-start gap-4 mb-4">
+                    <div
+                        class="size-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-2xl">ac_unit</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg leading-tight">ล้างแอร์ 2 เครื่อง</h3>
+                        <div class="flex items-center gap-1 text-xs text-gray-500 mt-1">
+                            <span class="material-symbols-outlined text-[14px]">location_on</span>
+                            <span>5.0 กม. • ทองหล่อ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase">รายได้</p>
+                        <p class="text-xl font-bold text-primary font-display">฿1,200</p>
+                    </div>
+                    <button
+                        class="text-gray-500 hover:text-primary font-semibold text-sm px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                        ดูรายละเอียด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Quick Navigation (Helper Variant) -->
+    <nav
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#111721] text-white px-6 py-3 rounded-full shadow-2xl z-50 flex items-center gap-8 border border-white/10">
+        <a class="flex flex-col items-center gap-1 group" href="home-helper.html">
+            <span
+                class="material-symbols-outlined text-gray-400 group-hover:text-secondary transition-colors text-2xl">home</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 group" href="#">
+            <span class="material-symbols-outlined text-secondary text-2xl filled">map</span>
+            <span class="h-1 w-1 bg-secondary rounded-full"></span>
+        </a>
+        <a class="flex flex-col items-center gap-1 group" href="helper.html">
+            <span
+                class="material-symbols-outlined text-gray-400 group-hover:text-secondary transition-colors text-2xl">assignment</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 group" href="#">
+            <span
+                class="material-symbols-outlined text-gray-400 group-hover:text-secondary transition-colors text-2xl">account_circle</span>
+        </a>
+    </nav>
+    </nav>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+    </script>
+</body>
+
+</html>

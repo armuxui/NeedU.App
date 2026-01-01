@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ยืนยัน User ID - NeedU</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans+Thai:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#123982", // Royal Blue
+                        "secondary": "#D4AF37", // Gold
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111721",
+                        "accent-gradient-start": "#f0f4ff", // Very soft navy hint
+                        "accent-gradient-end": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans Thai", "sans-serif"],
+                        "body": ["Manrope", "Noto Sans Thai", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", // 24px
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 20px 40px -4px rgba(18, 57, 130, 0.08), 0 8px 16px -4px rgba(18, 57, 130, 0.04)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom styles for specific requirements */
+        .otp-input:focus {
+            border-color: #D4AF37;
+            ring: 2px solid #D4AF37;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .soft-gradient-bg {
+            background: linear-gradient(180deg, #EDF2FA 0%, #FFFFFF 20%);
+        }
+
+        /* Hide scrollbar for clean look */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-display antialiased text-[#111317] bg-white dark:bg-background-dark soft-gradient-bg">
+    <!-- Navbar -->
+    <header
+        class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 lg:px-12 backdrop-blur-sm bg-white/80 dark:bg-background-dark/80">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary">
+                <span class="material-symbols-outlined text-[28px]">bolt</span>
+            </div>
+            <h2 class="text-primary dark:text-white text-xl font-bold tracking-tight">NeedU <span
+                    class="text-xs font-normal text-slate-500 block -mt-1">For Hyper</span></h2>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 text-sm font-medium">
+            <a class="text-slate-500 hover:text-primary transition-colors" href="#">ช่วยเหลือ</a>
+            <div class="w-px h-4 bg-slate-300"></div>
+            <div class="flex items-center gap-1 text-slate-700 cursor-pointer hover:text-primary">
+                <span class="material-symbols-outlined text-lg">language</span>
+                <span>TH</span>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex min-h-screen flex-col items-center justify-center p-4 pt-20">
+        <div
+            class="w-full max-w-[520px] bg-white dark:bg-[#1E2736] rounded-lg shadow-soft p-8 md:p-12 relative overflow-hidden border border-slate-100 dark:border-slate-800">
+            <!-- Decorative accent top line -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-[#2a5bb0] to-secondary">
+            </div>
+            <div class="flex flex-col items-center text-center space-y-6">
+                <!-- Icon/Illustration -->
+                <div class="size-20 bg-primary/5 rounded-full flex items-center justify-center mb-2">
+                    <span class="material-symbols-outlined text-primary text-4xl">lock_person</span>
+                </div>
+                <!-- Headline -->
+                <div class="space-y-2">
+                    <h1 class="text-3xl font-bold text-[#111317] dark:text-white tracking-tight">ยืนยัน User ID</h1>
+                    <p id="phoneText" class="text-slate-500 dark:text-slate-400 text-base leading-relaxed">
+                        กรุณากรอกรหัส 6 หลักที่ได้รับทาง SMS <br class="hidden sm:block" />
+                        ไปที่เบอร์ <span class="font-semibold text-[#111317] dark:text-white"
+                            id="phoneNumberDisplay">...</span>
+                    </p>
+                </div>
+                <!-- OTP Input Grid -->
+                <form onsubmit="handleVerify(event)">
+                    <div class="flex gap-3 justify-center w-full py-4">
+                        <input autofocus=""
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" type="text" />
+                        <input
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" type="text" />
+                        <input
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" placeholder="" type="text" />
+                        <input
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" placeholder="" type="text" />
+                        <input
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" placeholder="" type="text" />
+                        <input
+                            class="otp-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl focus:border-secondary focus:ring-secondary transition-all text-primary dark:text-white caret-secondary"
+                            maxlength="1" placeholder="" type="text" />
+                    </div>
+
+                    <!-- Timer & Resend -->
+                    <div class="flex flex-col items-center gap-2 text-sm mt-4">
+                        <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                            <span class="material-symbols-outlined text-lg">timer</span>
+                            <span>รหัสจะหมดอายุใน 01:59</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <span class="text-slate-500 dark:text-slate-400">ไม่ได้รับรหัส?</span>
+                            <button type="button"
+                                class="font-bold text-secondary hover:text-[#b08d26] transition-colors hover:underline">ส่งรหัสอีกครั้ง</button>
+                        </div>
+                    </div>
+                    <!-- Primary Action -->
+                    <div class="w-full pt-4 mt-4">
+                        <button type="submit"
+                            class="w-full h-12 bg-primary hover:bg-[#0e2d66] text-white text-lg font-bold rounded-full shadow-lg shadow-primary/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                            <span>ยืนยันตัวตน</span>
+                            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+                <!-- Back Link -->
+                <button
+                    class="text-sm font-medium text-slate-400 hover:text-primary transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    เปลี่ยนเบอร์โทรศัพท์
+                </button>
+            </div>
+        </div>
+        <!-- Footer Info -->
+        <div class="mt-8 text-center">
+            <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+                การเข้าใช้งานถือว่าท่านยอมรับ <a class="text-slate-600 dark:text-slate-300 hover:text-primary underline"
+                    href="#">ข้อกำหนดและเงื่อนไข</a> และ <a
+                    class="text-slate-600 dark:text-slate-300 hover:text-primary underline"
+                    href="#">นโยบายความเป็นส่วนตัว</a> ของ NeedU
+            </p>
+        </div>
+    </main>
+    <!-- Background Decorative Elements -->
+    <div
+        class="fixed top-1/2 left-0 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none">
+    </div>
+    <div class="fixed bottom-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzPe2K17Ym9oBBC9sQ_QYASCvGRVFIg1l4-6lTxlqFx_irBS9p6kQsKO8nWIO5Eylx0fw/exec';
+
+        // On Load: Set phone number
+        document.addEventListener('DOMContentLoaded', () => {
+            const phone = localStorage.getItem('registerHelperPhone');
+            if (phone) {
+                document.getElementById('phoneNumberDisplay').textContent = phone;
+            }
+        });
+
+        function handleVerify(event) {
+            event.preventDefault();
+            const inputs = document.querySelectorAll('.otp-input');
+            let otp = '';
+            inputs.forEach(input => otp += input.value);
+
+            if (otp.length !== 6) {
+                alert('กรุณากรอกรหัส 6 หลักให้ครบถ้วน');
+                return;
+            }
+
+            const btn = event.submitter;
+            // Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> กำลังยืนยัน...';
+
+            // Simulate API Call
+            // fetch(API_URL, {
+            //     method: 'POST',
+            //     body: JSON.stringify({ action: 'verifyOTP', phone: localStorage.getItem('registerHelperPhone'), otp: otp })
+            // })
+
+            setTimeout(() => {
+                // Redirect
+                window.location.href = 'kyc-helper.html';
+            }, 1000);
+        }
+
+        // Simple script to handle focus jumping for input fields
+        const inputs = document.querySelectorAll('.otp-input');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                // Allow only numbers
+                if (!/^\d*$/.test(value)) {
+                    e.target.value = value.replace(/\D/g, '');
+                    return;
+                }
+
+                if (value.length === 1) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value) {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

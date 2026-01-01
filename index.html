@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeedU - On-Demand Services</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#123A84", "secondary": "#D4AF37", "background-light": "#F8FAFC" },
+                    fontFamily: { "display": ["Prompt", "sans-serif"], "body": ["Prompt", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light font-display min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl grid md:grid-cols-2 gap-8 items-center">
+        <!-- Text -->
+        <div class="space-y-6">
+            <div class="flex items-center gap-3">
+                <div
+                    class="flex items-center justify-center rounded-xl bg-primary p-3 text-white shadow-lg shadow-blue-900/20">
+                    <span class="material-symbols-outlined text-3xl">handshake</span>
+                </div>
+                <h1 class="text-4xl font-bold text-primary">NeedU</h1>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 leading-tight">บริการคุณภาพ<br><span
+                    class="text-secondary">ที่คุณวางใจได้</span></h2>
+            <p class="text-gray-500 text-lg">เชื่อมต่อคุณกับผู้ให้บริการมืออาชีพ รวดเร็ว ปลอดภัย มาตรฐานระดับสากล</p>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="grid gap-4">
+            <a href="home-user.html"
+                class="group relative flex items-center gap-4 rounded-2xl bg-white p-6 shadow-md transition-all hover:shadow-xl hover:-translate-y-1 border border-gray-100 cursor-pointer text-left">
+                <div
+                    class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl">person</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900">ผู้ใช้บริการ (User)</h3>
+                    <p class="text-gray-500 text-sm">ค้นหาช่าง แม่บ้าน และบริการต่างๆ</p>
+                </div>
+                <div class="absolute right-6 opacity-0 transition-opacity group-hover:opacity-100">
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </a>
+
+            <a href="home-helper.html"
+                class="group relative flex items-center gap-4 rounded-2xl bg-white p-6 shadow-md transition-all hover:shadow-xl hover:-translate-y-1 border border-gray-100 cursor-pointer text-left">
+                <div
+                    class="flex h-16 w-16 items-center justify-center rounded-full bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-3xl">engineering</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900">ผู้ให้บริการ (Helper)</h3>
+                    <p class="text-gray-500 text-sm">รับงาน ดูตารางงาน และรายได้</p>
+                </div>
+                <div class="absolute right-6 opacity-0 transition-opacity group-hover:opacity-100">
+                    <span class="material-symbols-outlined text-orange-600">arrow_forward</span>
+                </div>
+            </a>
+
+            <div class="mt-4 text-center">
+                <a href="admin.html"
+                    class="text-sm font-medium text-gray-400 hover:text-primary transition-colors">เข้าสู่ระบบผู้ดูแลระบบ
+                    (Admin)</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
